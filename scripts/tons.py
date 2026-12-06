@@ -29,55 +29,63 @@ def ofade(color_rgb, length, top=True, n=7):
     st=[f"rgba({r},{g},{b},{1-ease(i/(n-1)):.3f}) calc({length} * {i/(n-1):.3f})" for i in range(n)]
     return ("linear-gradient(" if top else "linear-gradient(to top, ")+", ".join(st)+")"
 
-F,D,E,N,P="#0b3b2e","#08251c","#061e17","#030d09","#f4ead9"
-C,S,S2,G="#eee8d5","#dfe6cf","#d3dfc2","#486b52"
-LIFT="#0f4535"   # floresta levemente acesa
+
+# Cada seção tem o seu tom dentro da família do modo. No meio da seção o tom é puro; nas bordas ele já vem
+# misturado com o vizinho (metade a metade na emenda), então a troca acontece devagar e sem corte.
+DARK = [  # (seletor, tom)
+  (".studioWelcome",    "#0b3b2e"),  # floresta
+  (".caseReal",         "#0a3f3f"),  # pinho: floresta puxada para o azul da menta
+  (".curiosityRibbon",  None),       # ponte: só a emenda
+  (".leoProcessJourney","#030d09"),  # noite: palco do trajeto
+  (".projectLab",       "#1a3a1d"),  # musgo: floresta puxada para a lima
+  (".reuseMetro",       "#0f4535"),  # floresta acesa
+  (".curriculum",       "#062f31"),  # abismo: verde-azulado profundo
+  (".leoTrajectory",    "#203f20"),  # musgo
+  (".leoMethod",        "#04170f"),  # quase noite
+  (".vibeSection",      "#0a403b"),  # pinho
+  (".studioFooter",     "#0b3b2e"),  # floresta, fecha onde abriu
+]
+LIGHT = [
+  (".studioWelcome",    "#eee8d5"),  # creme
+  (".caseReal",         "#f4ead9"),  # papel, mais quente
+  (".curiosityRibbon",  None),
+  (".leoProcessJourney","#d9e4c6"),  # sálvia
+  (".projectLab",       "#dcefe1"),  # menta lavada
+  (".reuseMetro",       "#edf1cf"),  # lima lavada
+  (".curriculum",       "#eee8d5"),  # creme
+  (".leoTrajectory",    "#d5e8db"),  # menta acinzentada
+  (".leoMethod",        "#f4ead9"),  # papel
+  (".vibeSection",      "#eaf0cb"),  # lima lavada
+  (".studioFooter",     "#eee8d5"),  # creme
+]
+FADE="min(320px, 32%)"
 rules=[]
-def R(sel,css): rules.append(f"{sel} {{ {css} }}")
-dk=lambda s: f"html:not(.lightOn) .leomadePage {s}"
-lt=lambda s: f".lightOn .leomadePage {s}"
-
-# ---------- ESCURO: alterna fundo, mais fundo e levemente aceso, sempre emendando a cor da borda ----------
-R(dk(".studioWelcome"), f"background: {grad(F+' 0%', mix(F,LIFT,.7)+' 45%', F+' 100%')};")
-CASE_F="var(--fade)"
-R(dk(".caseReal"), f"background: {grad(F+' 0%', mix(F,LIFT,.8)+' 50%', F+' 100%')};")
-R(dk(".curiosityRibbon"), f"background: {F};")
-J="340px"
-R(dk(".leoProcessJourney"), "background: "+grad(*fade(F,N,"0px",J,7), *[f"{mix(N,D,ease(i/6))} calc(100% - {J} + {J} * {i/6:.3f})" for i in range(7)])+";")
-R(dk(".projectLab"), f"background: {grad(D+' 0%', mix(D,F,.55)+' 40%', mix(D,F,.55)+' 60%', D+' 100%')};")
-R(dk(".reuseMetro"), f"background: {ofade(D,'340px')}, {ofade(D,'340px',top=False)}, radial-gradient(ellipse at 20% 15%, #185442 0%, #0b3b2e 45%, #071f18 100%);")
-R(dk(".curriculum"), f"background: {grad(D+' 0%', E+' 45%', E+' 65%', D+' 100%')};")
-R(dk(".leoTrajectory"), f"background: {grad(D+' 0%', mix(D,LIFT,.75)+' 50%', D+' 100%')};")
-R(dk(".leoMethod"), f"background: {grad(D+' 0%', mix(D,N,.55)+' 100%')};")
-R(dk(".vibeSection"), f"background: {grad(mix(D,N,.55)+' 0%', mix(E,LIFT,.6)+' 50%', '#071e17 100%')};")
-
-# ---------- CLARO: creme e sálvia se revezam; sem ilhas escuras: cada modo fica na sua própria paleta ----------
-R(lt(".studioWelcome"), f"background: {grad(C+' 0%', S+' 100%')};")
-R(lt(".caseReal"), "--fade: clamp(200px, 22vw, 300px); background: "+grad(*fade(S,P,"0px","var(--fade)",7), P+" calc(100% - var(--fade))", *[f"{mix(P,S,ease(i/6))} calc(100% - var(--fade) + var(--fade) * {i/6:.3f})" for i in range(1,7)])+";")
-R(lt(".curiosityRibbon"), f"background: {S};")
-R(lt(".leoProcessJourney"), f"background: {grad(S+' 0%', S2+' 35%', S2+' 65%', C+' 100%')};")
-R(lt(".projectLab"), f"background: {grad(C+' 0%', '#e6e8d3 55%', S+' 100%')};")
-R(lt(".reuseMetro"), f"padding-top: 130px; padding-bottom: 120px; background: {ofade(S,'260px')}, {ofade(C,'260px',top=False)}, radial-gradient(ellipse at 20% 30%, #f3efdd 0%, #e6ead3 45%, #dde5cc 100%);")
-R(lt(".curriculum"), f"background: {grad(C+' 0%', '#e9e9d5 55%', S+' 100%')};")
-R(lt(".leoTrajectory"), f"background: {grad(S+' 0%', S2+' 50%', S+' 100%')};")
-R(lt(".leoMethod"), f"background: {grad(S+' 0%', C+' 100%')};")
-R(lt(".vibeSection"), f"background: {grad(C+' 0%', '#e5e9d3 50%', C+' 100%')};")
-R(lt(".studioFooter"), f"background: {grad(C+' 0%', '#e8e8d2 100%')};")
-
-css = """
+def chain(prefix, seq):
+    tones=[c for _,c in seq]
+    for i,(sel,c) in enumerate(seq):
+        prev=next((tones[j] for j in range(i-1,-1,-1) if tones[j]), None)
+        nxt=next((tones[j] for j in range(i+1,len(tones)) if tones[j]), None)
+        if c is None:  # ponte curta: a cor da emenda
+            rules.append(f"{prefix} {sel} {{ background: {mix(prev,nxt,.5)}; }}"); continue
+        top = mix(prev,c,.5) if prev and seq[i-1][1] is not None else (mix(prev,c,.5) if prev else c)
+        bot = mix(c,nxt,.5) if nxt else c
+        stops=[]
+        for k in range(6):
+            t=k/5; stops.append(f"{mix(top,c,ease(t))} calc({FADE} * {t:.2f})")
+        for k in range(6):
+            t=k/5; stops.append(f"{mix(c,bot,ease(t))} calc(100% - {FADE} + {FADE} * {t:.2f})")
+        layers=f"linear-gradient({', '.join(stops)})"
+        if sel in (".reuseMetro", ".studioFooter"):  # luz suave no canto, como antes
+            glow = "rgba(24,84,66,.55)" if "not" in prefix else "rgba(255,252,240,.7)"
+            layers=f"radial-gradient(ellipse at 20% 25%, {glow}, transparent 55%), "+layers
+        rules.append(f"{prefix} {sel} {{ background: {layers}; }}")
+chain("html:not(.lightOn) .leomadePage", DARK)
+chain(".lightOn .leomadePage", LIGHT)
+rules.append(".lightOn .leomadePage .reuseMetro { padding-top: 130px; padding-bottom: 120px; }")
+rules.append("@media (max-width: 720px) { .lightOn .leomadePage .reuseMetro { padding-top: 70px; padding-bottom: 70px; } }")
+print("""
 /* ===== Mapa de tons (dez/2026) =====
-   Gerado por gen/tons.py. Regra: a cor do fim de uma seção é a cor do começo da próxima, e toda troca de tom
-   grande acontece num degradê longo, misturado em OKLab com curva suave. No escuro as seções alternam entre
-   floresta, mais fundo e levemente aceso; no claro, creme e sálvia. */
-""" + "\n".join(rules) + """
-@media (max-width: 720px) {
-  .lightOn .leomadePage .reuseMetro { padding-top: 70px; padding-bottom: 70px; }
-}
-/* Com movimento reduzido o trajeto perde a altura extra: as faixas de degradê voltam a ser proporcionais. */
-@media (prefers-reduced-motion: reduce) {
-  html:not(.lightOn) .leomadePage .leoProcessJourney { background: linear-gradient(#0b3b2e, #030d09 30%, #030d09 70%, #08251c); }
-  .lightOn .leomadePage .leoProcessJourney { background: linear-gradient(#dfe6cf, #d3dfc2 40%, #eee8d5); }
-}
-/* ===== fim do mapa de tons ===== */
-"""
-print(css)
+   Gerado por scripts/tons.py. Cada seção tem um tom próprio dentro da família do modo (escuro: floresta, pinho,
+   noite, musgo, abismo; claro: creme, papel, sálvia, menta lavada, lima lavada). Na emenda as duas cores se
+   encontram no meio do caminho, e a mistura é feita em OKLab com curva suave. */
+""" + "\n".join(rules) + "\n/* ===== fim do mapa de tons ===== */")
