@@ -30,54 +30,42 @@ def ofade(color_rgb, length, top=True, n=7):
     return ("linear-gradient(" if top else "linear-gradient(to top, ")+", ".join(st)+")"
 
 
-# Cada seção tem o seu tom dentro da família do modo. No meio da seção o tom é puro; nas bordas ele já vem
-# misturado com o vizinho (metade a metade na emenda), então a troca acontece devagar e sem corte.
-DARK = [  # (seletor, tom)
-  (".studioWelcome",    "#0b3b2e"),  # floresta
-  (".caseReal",         "#0a3f3f"),  # pinho: floresta puxada para o azul da menta
-  (".curiosityRibbon",  None),       # ponte: só a emenda
-  (".leoProcessJourney","#030d09"),  # noite: palco do trajeto
-  (".projectLab",       "#1a3a1d"),  # musgo: floresta puxada para a lima
-  (".reuseMetro",       "#0f4535"),  # floresta acesa
-  (".curriculum",       "#062f31"),  # abismo: verde-azulado profundo
-  (".leoTrajectory",    "#203f20"),  # musgo
-  (".leoMethod",        "#04170f"),  # quase noite
-  (".vibeSection",      "#0a403b"),  # pinho
-  (".studioFooter",     "#0b3b2e"),  # floresta, fecha onde abriu
+# Poucos tons por modo, bem próximos entre si: dá para sentir a troca de seção sem nenhum tom "fugir".
+# Cada emenda é UMA curva suave que atravessa as duas seções: a de cima acelera até a metade do caminho
+# e a de baixo continua dali, desacelerando. Assim não sobra faixa parada nem degrau na linha da emenda.
+F, FD, PI = "#0b3b2e", "#082a21", "#0b3d37"      # escuro: floresta, floresta funda, pinho suave
+C, S, PA = "#eee8d5", "#dfe6cf", "#f4ead9"       # claro: creme, sálvia, papel
+DARK = [
+  (".studioWelcome", F), (".caseReal", PI), (".curiosityRibbon", None), (".leoProcessJourney", FD),
+  (".projectLab", F), (".reuseMetro", F), (".curriculum", FD), (".leoTrajectory", PI),
+  (".leoMethod", FD), (".vibeSection", F), (".studioFooter", F),
 ]
 LIGHT = [
-  (".studioWelcome",    "#eee8d5"),  # creme
-  (".caseReal",         "#f4ead9"),  # papel, mais quente
-  (".curiosityRibbon",  None),
-  (".leoProcessJourney","#d9e4c6"),  # sálvia
-  (".projectLab",       "#dcefe1"),  # menta lavada
-  (".reuseMetro",       "#edf1cf"),  # lima lavada
-  (".curriculum",       "#eee8d5"),  # creme
-  (".leoTrajectory",    "#d5e8db"),  # menta acinzentada
-  (".leoMethod",        "#f4ead9"),  # papel
-  (".vibeSection",      "#eaf0cb"),  # lima lavada
-  (".studioFooter",     "#eee8d5"),  # creme
+  (".studioWelcome", C), (".caseReal", PA), (".curiosityRibbon", None), (".leoProcessJourney", S),
+  (".projectLab", C), (".reuseMetro", S), (".curriculum", C), (".leoTrajectory", S),
+  (".leoMethod", PA), (".vibeSection", S), (".studioFooter", C),
 ]
-FADE="min(320px, 32%)"
+FADE="min(300px, 40%)"
+N=7
 rules=[]
 def chain(prefix, seq):
     tones=[c for _,c in seq]
     for i,(sel,c) in enumerate(seq):
         prev=next((tones[j] for j in range(i-1,-1,-1) if tones[j]), None)
         nxt=next((tones[j] for j in range(i+1,len(tones)) if tones[j]), None)
-        if c is None:  # ponte curta: a cor da emenda
-            rules.append(f"{prefix} {sel} {{ background: {mix(prev,nxt,.5)}; }}"); continue
-        top = mix(prev,c,.5) if prev and seq[i-1][1] is not None else (mix(prev,c,.5) if prev else c)
-        bot = mix(c,nxt,.5) if nxt else c
+        if c is None:
+            rules.append(f"{prefix} {sel} {{ background: {mix(prev,nxt,ease(.5))}; }}"); continue
         stops=[]
-        for k in range(6):
-            t=k/5; stops.append(f"{mix(top,c,ease(t))} calc({FADE} * {t:.2f})")
-        for k in range(6):
-            t=k/5; stops.append(f"{mix(c,bot,ease(t))} calc(100% - {FADE} + {FADE} * {t:.2f})")
+        for k in range(N):  # topo: segunda metade da curva que vem da seção de cima
+            t=k/(N-1); col = mix(prev,c,ease(.5+t/2)) if prev else c
+            stops.append(f"{col} calc({FADE} * {t:.3f})")
+        for k in range(N):  # base: primeira metade da curva que vai para a seção de baixo
+            t=k/(N-1); col = mix(c,nxt,ease(t/2)) if nxt else c
+            stops.append(f"{col} calc(100% - {FADE} + {FADE} * {t:.3f})")
         layers=f"linear-gradient({', '.join(stops)})"
-        if sel in (".reuseMetro", ".studioFooter"):  # luz suave no canto, como antes
-            glow = "rgba(24,84,66,.55)" if "not" in prefix else "rgba(255,252,240,.7)"
-            layers=f"radial-gradient(ellipse at 20% 25%, {glow}, transparent 55%), "+layers
+        if sel == ".reuseMetro":  # luz suave no canto, como antes
+            glow = "rgba(24,84,66,.45)" if "not" in prefix else "rgba(255,252,240,.6)"
+            layers=f"radial-gradient(ellipse 55% 22% at 22% 32%, {glow}, transparent), "+layers
         rules.append(f"{prefix} {sel} {{ background: {layers}; }}")
 chain("html:not(.lightOn) .leomadePage", DARK)
 chain(".lightOn .leomadePage", LIGHT)
@@ -85,7 +73,7 @@ rules.append(".lightOn .leomadePage .reuseMetro { padding-top: 130px; padding-bo
 rules.append("@media (max-width: 720px) { .lightOn .leomadePage .reuseMetro { padding-top: 70px; padding-bottom: 70px; } }")
 print("""
 /* ===== Mapa de tons (dez/2026) =====
-   Gerado por scripts/tons.py. Cada seção tem um tom próprio dentro da família do modo (escuro: floresta, pinho,
-   noite, musgo, abismo; claro: creme, papel, sálvia, menta lavada, lima lavada). Na emenda as duas cores se
-   encontram no meio do caminho, e a mistura é feita em OKLab com curva suave. */
+   Gerado por scripts/tons.py. Poucos tons por modo (escuro: floresta, floresta funda e pinho
+   suave; claro: creme, sálvia e papel). Cada emenda é uma única curva suave que atravessa as duas seções,
+   misturada em OKLab, sem faixa parada nem degrau na linha da emenda. */
 """ + "\n".join(rules) + "\n/* ===== fim do mapa de tons ===== */")
