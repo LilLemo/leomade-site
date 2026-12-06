@@ -3,7 +3,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { sfx } from "./sound";
 
-const ALMOND = "M5 24C14 11 25 5 40 5s26 6 35 19c-9 13-20 19-35 19S14 37 5 24Z";
+// Desenho do olho da marca (brand book v3): pálpebras sobre o horizonte, íris cheia e brilho.
+const ALMOND = "M37 40 Q85 -2 133 40 Q85 82 37 40 Z";
+const LID_UP = "M37 40 Q85 -2 133 40";
+const LID_DOWN = "M37 40 Q85 82 133 40";
 const IDLE_LINE = "Uma pergunta pode mudar tudo.";
 const eyeLines = ["Ei! Isso é um olho.", "Ok, já entendi o recado.", "Curioso, hein?", "Tá começando a incomodar."];
 const ANGRY_AT = 4;
@@ -147,7 +150,7 @@ export default function EyeEasterEgg() {
       const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
       const dist = Math.hypot(dx, dy) || 1;
       const reach = Math.min(1, dist / (r.width * .9));
-      target = { x: (dx / dist) * reach * 14, y: (dy / dist) * reach * 6.5 };
+      target = { x: (dx / dist) * reach * 26, y: (dy / dist) * reach * 9 };
       cancelAnimationFrame(frame); frame = requestAnimationFrame(apply);
     };
     const center = () => { target = { x: 0, y: 0 }; cancelAnimationFrame(frame); frame = requestAnimationFrame(apply); };
@@ -203,13 +206,15 @@ export default function EyeEasterEgg() {
   const angry = stage === "eye" && pokes.current >= ANGRY_AT;
   return <div className={`eyeEgg stage-${stage}`}>
     {(stage === "eye" || stage === "closing") && <div className={`lensEye ${lid} ${angry ? "angry" : ""} ${stage === "closing" ? "closing" : ""}`} ref={root} onPointerDown={poke}>
-      <svg viewBox="0 0 80 48" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 170 80" fill="none" aria-hidden="true">
         <defs><clipPath id="lensEyeClip"><path d={ALMOND} /></clipPath></defs>
-        <path className="eyeBrow" d="M22 -1L56 8" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
-        <path className="eyeShut" d="M7 25C18 33 29 36 40 36s22-3 33-11" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+        <path className="eyeBrow" d="M62 -6L112 6" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" />
+        <path className="eyeShut" d="M37 40Q85 60 133 40" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" />
         <g className="eyeLid">
-          <path d={ALMOND} stroke="currentColor" strokeWidth="2" />
-          <g clipPath="url(#lensEyeClip)"><g className="eyeIris"><circle cx="40" cy="24" r="11" stroke="currentColor" strokeWidth="2" /><g className="eyePupil"><circle cx="40" cy="24" r="4" fill="currentColor" /><circle cx="43" cy="21" r="1.5" fill="var(--eye-highlight, #eee8d5)" /></g></g></g>
+          <path className="eyeMask" d={ALMOND} />
+          <g clipPath="url(#lensEyeClip)"><g className="eyeIris"><g className="eyeRise"><g className="eyePupil"><circle cx="85" cy="40" r="17" fill="var(--eye-iris, currentColor)" /><circle className="eyeShine" cx="90.5" cy="34.5" r="4.6" fill="var(--eye-highlight, #eee8d5)" /></g></g></g></g>
+          <path className="eyeUp" d={LID_UP} pathLength="1" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" />
+          <path className="eyeDown" d={LID_DOWN} pathLength="1" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" />
         </g>
       </svg>
     </div>}

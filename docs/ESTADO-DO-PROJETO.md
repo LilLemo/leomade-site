@@ -99,3 +99,8 @@ Aplicação do brand book v3 para validação no site de teste (preview da Verce
 
 Testes: build `npm run build:next` passou. Chrome (Playwright) em 1440×900 e 390×844 sem erros de console e sem rolagem horizontal; botões "Ver um caso", "Abrir comprovantes" e "Marcar como legítimo" funcionando; olho com movimento reduzido igual ao quadro final da animação (0,017% de pixels diferentes).
 Pendente: Safari/iOS e Firefox, gestos em celular real, revisão visual das seções antigas (cases, metrô, currículo) com a fonte nova e rótulos em caixa alta ainda presentes em componentes internos.
+
+### Abertura híbrida (brand-v3-teste, dez/2026)
+- Volta a abertura leve da produção ("A curiosidade é só o começo.", uma frase, "Mergulhe na curiosidade").
+- O horizonte da marca atravessa a tela de ponta a ponta e desenha o olho; o olho continua vivo (pisca, segue o mouse, reage ao clique, easter egg do botão e do painel).
+- Piscar = o olho voltar a ser horizonte. Os brinquedos do easter egg ficam em pé sobre a linha (no celular, logo abaixo dela).

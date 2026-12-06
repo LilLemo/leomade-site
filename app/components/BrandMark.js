@@ -7,7 +7,7 @@ const ALMOND = "M37 40 Q85 -2 133 40 Q85 82 37 40 Z";
 /** Símbolo estático. Cores: traço = currentColor; íris = --eye-iris; brilho = --eye-highlight. */
 export function EyeMark({ small = false, stubs = true, title, className = "" }) {
   const sw = small ? 11 : 5.5, hw = small ? 9 : 4.5;
-  return <svg className={`eyeMark ${className}`} viewBox="0 0 170 80" role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
+  return <svg className={`eyeMark ${className}`} viewBox={stubs ? "0 0 170 80" : "31 13 108 54"} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
     {stubs && <><line x1="4" y1="40" x2="34" y2="40" stroke="currentColor" strokeWidth={hw} strokeLinecap="round" /><line x1="136" y1="40" x2="166" y2="40" stroke="currentColor" strokeWidth={hw} strokeLinecap="round" /></>}
     <path d={LID_UP} stroke="currentColor" strokeWidth={sw} strokeLinecap="round" fill="none" />
     <path d={LID_DOWN} stroke="currentColor" strokeWidth={sw} strokeLinecap="round" fill="none" />
