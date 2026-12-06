@@ -26,19 +26,20 @@ export const inUseStatuses = ["Em uso"];
 
 export const deliveries = [
   {
-    id: "conferencia", area: "financas", type: "rotina", status: "Em teste", caseId: "cpag",
+    id: "conferencia", area: "financas", type: "rotina", status: "Em uso", caseId: "cpag",
     name: "Central de conferência e aprovação de pagamentos",
     question: "Como achar o erro antes da remessa, e não depois?",
     built: "Validações em linguagem de negócio, resumo para aprovação montado a partir dos relatórios, ajustes registrados e pacote de envio em dois idiomas.",
     reuse: "Qualquer rotina que cruza relatórios do ERP antes de uma decisão.",
-    result: { before: "Conferência no olho, planilha e aprovação por e-mail. O erro só aparecia no retorno do banco.", after: "O que travaria a remessa aparece antes, e a aprovação sai com o histórico salvo. Pronta, entra agora em dois meses de teste com a área." },
+    result: { before: "Conferência no olho, planilha e aprovação por e-mail. O erro só aparecia no retorno do banco.", after: "O que travaria a remessa aparece antes, e a aprovação sai com o histórico salvo. Entregue e usada pela área no dia a dia." },
   },
   {
-    id: "fechamento", area: "financas", type: "plataforma", status: "Em implantação", caseId: "fechamento",
+    id: "fechamento", area: "financas", type: "plataforma", status: "Em uso", caseId: "fechamento",
     name: "Plataforma de fechamento para várias frentes",
     question: "Como cada equipe fecha o seu dia e a gestão enxerga tudo junto?",
     built: "Uma ferramenta por frente no navegador, um contrato de colunas único e uma pasta compartilhada que alimenta o painel de BI.",
     reuse: "Times que repetem o mesmo fechamento com regras um pouco diferentes.",
+    result: { before: "Cada frente fechava o dia do seu jeito, em planilha ou script, e a gestão não via tudo junto.", after: "Cada área fecha o dia na sua ferramenta e a gestão lê tudo num painel só. Finalizada e em uso." },
   },
   {
     id: "fornecedores", area: "financas", type: "relatorio", status: "Incorporado à central", caseId: "relatorios",
@@ -49,11 +50,12 @@ export const deliveries = [
     result: { before: "A concentração saía de uma extração tratada à mão no Excel.", after: "A extração entra e sai a leitura pronta para a gestão. Concluído, hoje faz parte da central de conferência." },
   },
   {
-    id: "adiantamentos", area: "financas", type: "relatorio", status: "Em desenvolvimento", caseId: "relatorios",
+    id: "adiantamentos", area: "financas", type: "relatorio", status: "Em uso", caseId: "relatorios",
     name: "Relatório de adiantamentos em aberto",
     question: "Quais adiantamentos seguem pendentes, e com quem?",
     built: "Recebe a extração, separa os dados e gera a apresentação gráfica para a gestão, no padrão visual da plataforma de pagamentos.",
     reuse: "Acompanhamento de pendências que hoje vive em planilha.",
+    result: { before: "As pendências eram acompanhadas numa extração tratada à mão.", after: "A extração entra e sai a apresentação pronta para a gestão. Entregue e em uso." },
   },
   {
     id: "credito", area: "credito", type: "relatorio", status: "Em uso", caseId: "relatorios",
