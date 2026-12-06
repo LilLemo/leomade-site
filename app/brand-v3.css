@@ -187,3 +187,12 @@ body { font-family: var(--font-body); }
   .caseBeats li { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .caseMark, .caseIssue, .caseRows li { transition: none; animation: none; } }
+
+/* Caso real nas duas luzes: sem bloco duro. No claro, o papel nasce e volta para o verde-claro das seções vizinhas;
+   no escuro, a seção acompanha a floresta do estúdio e o cartão fica um tom mais fundo. */
+.lightOn .leomadePage .caseReal { background: linear-gradient(#dfe6cf 0, var(--papel) 220px, var(--papel) calc(100% - 220px), #dfe6cf 100%); }
+html:not(.lightOn) .leomadePage .caseReal { background: linear-gradient(#0b3b2e 0, #08251c 45%, #08251c 60%, #0b3b2e 100%); color: var(--creme); }
+html:not(.lightOn) .leomadePage .caseBeats li { border-top-color: rgba(238, 232, 213, .14); }
+html:not(.lightOn) .leomadePage .caseBeats p { color: rgba(238, 232, 213, .78); }
+html:not(.lightOn) .leomadePage .caseDemo { background: var(--noite); border: 1px solid rgba(238, 232, 213, .12); box-shadow: 0 24px 60px rgba(0, 0, 0, .28); }
+html:not(.lightOn) .leomadePage .caseNote { border-top-color: rgba(238, 232, 213, .14); color: rgba(238, 232, 213, .6); }
