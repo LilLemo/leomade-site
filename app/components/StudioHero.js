@@ -18,7 +18,7 @@ export default function StudioHero({ onEnter, opening = false }) {
         <button className="curiosityEnter" onClick={e => { const rect = e.currentTarget.querySelector("svg").getBoundingClientRect(); onEnter({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }); }} disabled={opening}><span>Mergulhe na curiosidade</span><CuriosityEye className="entryEye" /></button>
       </div>
       <div className="horizonBand">
-        <span className="horizonLine" aria-hidden="true" />
+        <span className="horizonLine left" aria-hidden="true" /><span className="horizonLine mid" aria-hidden="true" /><span className="horizonLine right" aria-hidden="true" />
         <div className="horizonEgg"><EyeEasterEgg /></div>
       </div>
     </div>

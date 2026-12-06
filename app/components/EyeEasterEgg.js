@@ -6,7 +6,8 @@ import { sfx } from "./sound";
 // Desenho do olho da marca (brand book v3): pálpebras sobre o horizonte, íris cheia e brilho.
 const ALMOND = "M37 40 Q85 -2 133 40 Q85 82 37 40 Z";
 const LID_UP = "M37 40 Q85 -2 133 40";
-const LID_DOWN = "M37 40 Q85 82 133 40";
+// A pálpebra de baixo é desenhada da direita para a esquerda: é a linha que vem da direita.
+const LID_DOWN = "M133 40 Q85 82 37 40";
 const IDLE_LINE = "Uma pergunta pode mudar tudo.";
 const eyeLines = ["Ei! Isso é um olho.", "Ok, já entendi o recado.", "Curioso, hein?", "Tá começando a incomodar."];
 const ANGRY_AT = 4;
@@ -128,7 +129,7 @@ export default function EyeEasterEgg() {
   const timers = useRef([]);
   const [stage, setStage] = useState("eye");
   const [lid, setLid] = useState("");
-  const [line, setLine] = useState(IDLE_LINE);
+  const [line, setLine] = useState(""); // a primeira fala espera o olho terminar de se formar
   const [presses, setPresses] = useState(0);
   const pokes = useRef(0);
   const typed = useRef("");
@@ -161,7 +162,8 @@ export default function EyeEasterEgg() {
       idle = setTimeout(() => { setLid(c => c || "blink"); later(() => setLid(c => c === "blink" ? "" : c), 240); scheduleBlink(); }, 3200 + Math.random() * 4200);
     };
     if (!reduced) scheduleBlink();
-    return () => { window.removeEventListener("pointermove", move); document.documentElement.removeEventListener("pointerleave", center); cancelAnimationFrame(frame); clearTimeout(idle); timers.current.forEach(clearTimeout); };
+    const hello = setTimeout(() => setLine(l => l || IDLE_LINE), reduced ? 0 : 1750);
+    return () => { window.removeEventListener("pointermove", move); document.documentElement.removeEventListener("pointerleave", center); cancelAnimationFrame(frame); clearTimeout(idle); clearTimeout(hello); timers.current.forEach(clearTimeout); };
   }, []);
 
   const poke = () => {

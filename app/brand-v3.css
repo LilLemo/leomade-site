@@ -45,8 +45,14 @@ body { font-family: var(--font-body); }
 
 /* Faixa do horizonte: a linha sangra de ponta a ponta e o olho fica centrado nela, à direita. */
 .horizonBand { position: relative; height: calc(var(--eyeH) * .5 + 112px); margin: calc(var(--eyeH) * -.5) calc(-1 * max(4.5vw, 24px)) 0; }
-.horizonLine { position: absolute; left: 0; right: 0; top: calc(var(--eyeH) * .5); height: var(--lineW); margin-top: calc(var(--lineW) * -.5); background: currentColor; transform-origin: left center; animation: horizonDraw 900ms var(--ease-in-out) both; }
-.horizonEgg { position: absolute; top: 0; right: max(6vw, 24px); width: calc(var(--eyeH) * 170 / 80); }
+/* Três trechos de horizonte: um chega pela esquerda, outro pela direita, e o do meio fica escondido atrás do olho
+   (aparece quando ele pisca, então piscar é o olho voltar a ser linha). As pontas encostam nos cantos do olho. */
+.horizonBand { --eggW: calc(var(--eyeH) * 170 / 80); --eggR: max(6vw, 24px); }
+.horizonLine { position: absolute; top: calc(var(--eyeH) * .5); height: var(--lineW); margin-top: calc(var(--lineW) * -.5); background: currentColor; }
+.horizonLine.left { left: 0; right: calc(var(--eggR) + var(--eggW) * 133 / 170); transform-origin: left center; animation: horizonDraw 620ms cubic-bezier(.32, 0, .67, 0) 150ms both; }
+.horizonLine.right { right: 0; width: calc(var(--eggR) + var(--eggW) * 37 / 170); transform-origin: right center; animation: horizonDraw 620ms cubic-bezier(.32, 0, .67, 0) 150ms both; }
+.horizonLine.mid { right: calc(var(--eggR) + var(--eggW) * 37 / 170); width: calc(var(--eggW) * 96 / 170); }
+.horizonEgg { position: absolute; top: 0; right: var(--eggR); width: var(--eggW); }
 .horizonEgg .eyeEgg { position: relative; inset: auto; display: block; padding: 0; }
 .horizonEgg .lensEye { display: block; width: 100%; height: var(--eyeH); transform: none; transition: transform 160ms var(--ease-out); }
 .horizonEgg .lensEye.poke { transform: scale(.97); }
@@ -73,13 +79,17 @@ body { font-family: var(--font-body); }
 
 /* Entrada: a linha corre pela tela e, ao chegar, desenha as pálpebras; a íris sobe; o brilho acende. */
 .horizonEgg .eyeUp, .horizonEgg .eyeDown { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.horizonEgg .eyeUp { animation: leo-draw 480ms var(--ease-in-out) 560ms both; }
-.horizonEgg .eyeDown { animation: leo-draw 420ms var(--ease-in-out) 900ms both; }
-.horizonEgg .eyeMask { animation: horizonFadeIn 260ms ease 760ms both; }
-.horizonEgg .eyeRise { animation: leo-rise 620ms var(--ease-out) 820ms both; }
-.horizonEgg .eyeShine { transform-box: fill-box; transform-origin: center; animation: leo-pop 240ms var(--ease-out) 1300ms both; }
+/* As linhas chegam acelerando e seguem sem parar: a da esquerda vira a pálpebra de cima, a da direita a de baixo.
+   Depois a íris nasce do centro, com um leve pulo, e o brilho acende. */
+.horizonEgg .eyeUp, .horizonEgg .eyeDown { animation: horizonLid 520ms cubic-bezier(.33, 1, .68, 1) 770ms both; }
+.horizonEgg .eyeRise { transform-box: view-box; transform-origin: 85px 40px; animation: horizonEmerge 620ms cubic-bezier(.34, 1.56, .64, 1) 1180ms both; }
+.horizonEgg .eyeShine { transform-box: fill-box; transform-origin: center; animation: leo-pop 260ms var(--ease-out) 1640ms both; }
+.horizonLine.mid { animation: horizonFadeIn 1ms linear 1290ms both; }
 .horizonHome .curiosityCopy { animation: horizonCopy 700ms var(--ease-out) 120ms both; }
 @keyframes horizonDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* Começa invisível: com ponta redonda, um traço de comprimento zero ainda mostraria um pontinho. */
+@keyframes horizonLid { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes horizonEmerge { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes horizonFadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes horizonCopy { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes horizonBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(.93); } }
@@ -96,7 +106,7 @@ body { font-family: var(--font-body); }
   .horizonHome .curiosityCopy h1 { font-size: clamp(44px, 13vw, 76px); line-height: .98; }
   .horizonHome .curiosityCopy > p { font-size: 15px; margin: 18px 0 24px; }
   .horizonBand { margin-top: 0; height: calc(var(--eyeH) + 100px); }
-  .horizonEgg { left: 50%; right: auto; translate: -50% 0; }
+  .horizonBand { --eggR: calc((100% - var(--eggW)) / 2); }
   .horizonEgg .eggPanel { width: min(118%, 86vw); }
   /* No celular não há espaço ao lado do texto: os brinquedos aparecem logo abaixo do horizonte. */
   .horizonEgg .eyeEgg:is(.stage-button, .stage-panel) { padding-top: calc(var(--eyeH) * .5 + 18px); }
