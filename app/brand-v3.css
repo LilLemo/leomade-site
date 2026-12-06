@@ -188,10 +188,38 @@ body { font-family: var(--font-body); }
 }
 @media (prefers-reduced-motion: reduce) { .caseMark, .caseIssue, .caseRows li { transition: none; animation: none; } }
 
-/* Caso real nas duas luzes: o papel continua sendo a seção clara, mas entra e sai em degradê, sem bloco duro.
-   No escuro a distância de cor é grande, então a seção ganha mais respiro em cima e embaixo para o degradê caber
-   antes do conteúdo. As paradas intermediárias seguem uma curva suave, para o meio do caminho não ficar barrento. */
-.lightOn .leomadePage .caseReal { background: linear-gradient(#dfe6cf 0, var(--papel) 220px, var(--papel) calc(100% - 220px), #dfe6cf 100%); }
-html:not(.lightOn) .leomadePage .caseReal { --fade: clamp(170px, 22vw, 300px); padding-top: var(--fade); padding-bottom: var(--fade);
-  background: linear-gradient(#0b3b2e 0, #12432f calc(var(--fade) * .14), #2f5e4c calc(var(--fade) * .32), #7d9a86 calc(var(--fade) * .55), #cfd6c3 calc(var(--fade) * .76), var(--papel) calc(var(--fade) * .9),
-    var(--papel) calc(100% - var(--fade) * .9), #cfd6c3 calc(100% - var(--fade) * .76), #7d9a86 calc(100% - var(--fade) * .55), #2f5e4c calc(100% - var(--fade) * .32), #12432f calc(100% - var(--fade) * .14), #0b3b2e 100%); }
+/* ===== Mapa de tons (dez/2026) =====
+   Gerado por scripts/tons.py. Regra: a cor do fim de uma seção é a cor do começo da próxima, e toda troca de tom
+   grande acontece num degradê longo, misturado em OKLab com curva suave. No escuro as seções alternam entre
+   floresta, mais fundo e levemente aceso; no claro, creme e sálvia. */
+html:not(.lightOn) .leomadePage .studioWelcome { background: linear-gradient(#0b3b2e 0%, #0e4233 45%, #0b3b2e 100%); }
+html:not(.lightOn) .leomadePage .caseReal { --fade: clamp(300px, 26vw, 360px); padding-top: calc(var(--fade) * .95); padding-bottom: calc(var(--fade) * .95); background: linear-gradient(#0b3b2e calc(var(--fade) * 0.000), #174234 calc(var(--fade) * 0.125), #325446 calc(var(--fade) * 0.250), #556e5f calc(var(--fade) * 0.375), #7d8e7e calc(var(--fade) * 0.500), #a8af9e calc(var(--fade) * 0.625), #ceccbc calc(var(--fade) * 0.750), #e9e2d1 calc(var(--fade) * 0.875), #f4ead9 calc(var(--fade) * 1.000), #f4ead9 calc(100% - var(--fade)), #e9e2d1 calc(100% - var(--fade) + var(--fade) * 0.125), #ceccbc calc(100% - var(--fade) + var(--fade) * 0.250), #a8af9e calc(100% - var(--fade) + var(--fade) * 0.375), #7d8e7e calc(100% - var(--fade) + var(--fade) * 0.500), #556e5f calc(100% - var(--fade) + var(--fade) * 0.625), #325446 calc(100% - var(--fade) + var(--fade) * 0.750), #174234 calc(100% - var(--fade) + var(--fade) * 0.875), #0b3b2e calc(100% - var(--fade) + var(--fade) * 1.000)); }
+html:not(.lightOn) .leomadePage .curiosityRibbon { background: #0b3b2e; }
+html:not(.lightOn) .leomadePage .leoProcessJourney { background: linear-gradient(#0b3b2e calc(340px * 0.000), #0a372b calc(340px * 0.167), #092e24 calc(340px * 0.333), #07231b calc(340px * 0.500), #051812 calc(340px * 0.667), #03100b calc(340px * 0.833), #030d09 calc(340px * 1.000), #030d09 calc(100% - 340px + 340px * 0.000), #030f0a calc(100% - 340px + 340px * 0.167), #04130e calc(100% - 340px + 340px * 0.333), #051912 calc(100% - 340px + 340px * 0.500), #061e17 calc(100% - 340px + 340px * 0.667), #08231b calc(100% - 340px + 340px * 0.833), #08251c calc(100% - 340px + 340px * 1.000)); }
+html:not(.lightOn) .leomadePage .projectLab { background: linear-gradient(#08251c 0%, #0a3126 40%, #0a3126 60%, #08251c 100%); }
+html:not(.lightOn) .leomadePage .reuseMetro { background: linear-gradient(rgba(8,37,28,1.000) calc(340px * 0.000), rgba(8,37,28,0.926) calc(340px * 0.167), rgba(8,37,28,0.741) calc(340px * 0.333), rgba(8,37,28,0.500) calc(340px * 0.500), rgba(8,37,28,0.259) calc(340px * 0.667), rgba(8,37,28,0.074) calc(340px * 0.833), rgba(8,37,28,0.000) calc(340px * 1.000)), linear-gradient(to top, rgba(8,37,28,1.000) calc(340px * 0.000), rgba(8,37,28,0.926) calc(340px * 0.167), rgba(8,37,28,0.741) calc(340px * 0.333), rgba(8,37,28,0.500) calc(340px * 0.500), rgba(8,37,28,0.259) calc(340px * 0.667), rgba(8,37,28,0.074) calc(340px * 0.833), rgba(8,37,28,0.000) calc(340px * 1.000)), radial-gradient(ellipse at 20% 15%, #185442 0%, #0b3b2e 45%, #071f18 100%); }
+html:not(.lightOn) .leomadePage .curriculum { background: linear-gradient(#08251c 0%, #061e17 45%, #061e17 65%, #08251c 100%); }
+html:not(.lightOn) .leomadePage .leoTrajectory { background: linear-gradient(#08251c 0%, #0d3d2f 50%, #08251c 100%); }
+html:not(.lightOn) .leomadePage .leoMethod { background: linear-gradient(#08251c 0%, #051711 100%); }
+html:not(.lightOn) .leomadePage .vibeSection { background: linear-gradient(#051711 0%, #0b3529 50%, #071e17 100%); }
+.lightOn .leomadePage .studioWelcome { background: linear-gradient(#eee8d5 0%, #dfe6cf 100%); }
+.lightOn .leomadePage .caseReal { --fade: clamp(200px, 22vw, 300px); background: linear-gradient(#dfe6cf calc(var(--fade) * 0.000), #e1e6d0 calc(var(--fade) * 0.167), #e4e7d2 calc(var(--fade) * 0.333), #eae8d4 calc(var(--fade) * 0.500), #efe9d6 calc(var(--fade) * 0.667), #f2ead8 calc(var(--fade) * 0.833), #f4ead9 calc(var(--fade) * 1.000), #f4ead9 calc(100% - var(--fade)), #f2ead8 calc(100% - var(--fade) + var(--fade) * 0.167), #efe9d6 calc(100% - var(--fade) + var(--fade) * 0.333), #eae8d4 calc(100% - var(--fade) + var(--fade) * 0.500), #e4e7d2 calc(100% - var(--fade) + var(--fade) * 0.667), #e1e6d0 calc(100% - var(--fade) + var(--fade) * 0.833), #dfe6cf calc(100% - var(--fade) + var(--fade) * 1.000)); }
+.lightOn .leomadePage .curiosityRibbon { background: #dfe6cf; }
+.lightOn .leomadePage .leoProcessJourney { background: linear-gradient(#dfe6cf calc(340px * 0.000), #d8e0c9 calc(340px * 0.125), #c6d2ba calc(340px * 0.250), #adbda5 calc(340px * 0.375), #91a78e calc(340px * 0.500), #769077 calc(340px * 0.625), #5e7d64 calc(340px * 0.750), #4e7057 calc(340px * 0.875), #486b52 calc(340px * 1.000), #486b52 calc(100% - 340px + 340px * 0.000), #4f7057 calc(100% - 340px + 340px * 0.125), #617e65 calc(100% - 340px + 340px * 0.250), #7b9179 calc(100% - 340px + 340px * 0.375), #99a891 calc(100% - 340px + 340px * 0.500), #b7bfa9 calc(100% - 340px + 340px * 0.625), #d3d4bf calc(100% - 340px + 340px * 0.750), #e6e2cf calc(100% - 340px + 340px * 0.875), #eee8d5 calc(100% - 340px + 340px * 1.000)); }
+.lightOn .leomadePage .projectLab { background: linear-gradient(#eee8d5 0%, #e6e8d3 55%, #dfe6cf 100%); }
+.lightOn .leomadePage .reuseMetro { padding-top: 340px; padding-bottom: 340px; background: linear-gradient(rgba(223,230,207,1.000) calc(360px * 0.000), rgba(223,230,207,0.926) calc(360px * 0.167), rgba(223,230,207,0.741) calc(360px * 0.333), rgba(223,230,207,0.500) calc(360px * 0.500), rgba(223,230,207,0.259) calc(360px * 0.667), rgba(223,230,207,0.074) calc(360px * 0.833), rgba(223,230,207,0.000) calc(360px * 1.000)), linear-gradient(to top, rgba(238,232,213,1.000) calc(360px * 0.000), rgba(238,232,213,0.926) calc(360px * 0.167), rgba(238,232,213,0.741) calc(360px * 0.333), rgba(238,232,213,0.500) calc(360px * 0.500), rgba(238,232,213,0.259) calc(360px * 0.667), rgba(238,232,213,0.074) calc(360px * 0.833), rgba(238,232,213,0.000) calc(360px * 1.000)), radial-gradient(ellipse at 20% 30%, #185442 0%, #0b3b2e 45%, #071f18 100%); }
+.lightOn .leomadePage .curriculum { background: linear-gradient(#eee8d5 0%, #e9e9d5 55%, #dfe6cf 100%); }
+.lightOn .leomadePage .leoTrajectory { background: linear-gradient(#dfe6cf 0%, #d3dfc2 50%, #dfe6cf 100%); }
+.lightOn .leomadePage .leoMethod { background: linear-gradient(#dfe6cf 0%, #eee8d5 100%); }
+.lightOn .leomadePage .vibeSection { background: linear-gradient(#eee8d5 0%, #e5e9d3 50%, #eee8d5 100%); }
+.lightOn .leomadePage .studioFooter { background: linear-gradient(#eee8d5 0%, #e8e8d2 100%); }
+@media (max-width: 720px) {
+  .lightOn .leomadePage .reuseMetro { padding-top: 240px; padding-bottom: 240px; }
+}
+/* Com movimento reduzido o trajeto perde a altura extra: as faixas de degradê voltam a ser proporcionais. */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.lightOn) .leomadePage .leoProcessJourney { background: linear-gradient(#0b3b2e, #030d09 30%, #030d09 70%, #08251c); }
+  .lightOn .leomadePage .leoProcessJourney { background: linear-gradient(#dfe6cf, #486b52 30%, #486b52 72%, #eee8d5); }
+}
+/* ===== fim do mapa de tons ===== */
+
