@@ -171,13 +171,9 @@ body { font-family: var(--font-body); }
 .caseDemo .v3Button { background: var(--menta); color: var(--floresta); }
 @keyframes caseIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
-.caseLeftOut { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 96px); padding-top: 28px; border-top: 2px solid var(--floresta); }
-.caseLeftOut h3 { margin: 0; font: 700 clamp(22px, 2vw, 28px)/1.1 var(--font-display) !important; letter-spacing: -.02em; }
-.caseLeftOut p { margin: 0; font: 400 17px/1.55 var(--font-body); max-width: 56ch; }
-.caseNote { grid-column: 1 / -1; margin: -16px 0 0; font: 400 14px var(--font-body); color: rgba(11, 59, 46, .68); }
+.caseNote { grid-column: 1 / -1; margin: 0; padding-top: 20px; border-top: 1px solid var(--divisoria); font: 400 14px var(--font-body); color: rgba(11, 59, 46, .68); }
 @media (max-width: 860px) {
-  .caseReal, .caseLeftOut { grid-template-columns: 1fr; }
-  .caseLeftOut { gap: 10px; }
+  .caseReal { grid-template-columns: 1fr; }
   .caseBeats li { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .caseMark, .caseIssue, .caseRows li { transition: none; animation: none; } }

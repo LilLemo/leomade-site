@@ -41,10 +41,6 @@ export default function CasePagamentos() {
       </div>
     </div>
 
-    <aside className="caseLeftOut">
-      <h3>O que ficou de fora de propósito</h3>
-      <p>Um alerta de pagamento duplicado. Testei com dados reais e ele disparou nove vezes num único dia, quase sempre em notas legítimas. Alerta que erra demais faz a pessoa parar de ler.</p>
-    </aside>
     <p className="caseNote">Projeto feito para a área financeira de uma multinacional. Nomes e valores desta página foram trocados.</p>
   </section>;
 }
