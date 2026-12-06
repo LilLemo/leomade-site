@@ -100,7 +100,7 @@ export default function CoinFlip() {
     }, reduced ? 50 : 1500);
   };
   const total = score.cara + score.coroa;
-  return <div className="coinStage" data-reveal>
+  return <div className="coinStage">
     <button className={`coin ${tossing ? "tossing" : ""}`} onClick={flip} aria-label="Jogar a moeda: cara mostra um lado humano meu, coroa um lado das ferramentas que crio com IA" aria-busy={tossing}>
       <span className="coinToss"><span className="coinBody" style={{ "--angle": `${angle}deg` }}>
         <Face face={faces[0]} />

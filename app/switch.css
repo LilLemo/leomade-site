@@ -272,7 +272,7 @@ html[data-light-leaving] body::after { opacity: 0; }
 .metroStation:hover { text-decoration-color: rgba(238,232,213,.45); } }
 .metroStation[aria-pressed="true"] { color: var(--studio-lime); text-decoration-color: rgba(210,233,155,.6); }
 .metroInfo .metroCase { margin-top: 10px; }
-.metroHint { display: flex; align-items: center; gap: 10px; margin: -14px 0 30px; font: 9.5px/1.4 ui-monospace, monospace; letter-spacing: .12em; color: rgba(184,244,209,.75); }
+.metroHint { display: flex; align-items: center; gap: 10px; margin: -14px 0 30px; font: 14px/1.4 var(--font-body, inherit); letter-spacing: 0; color: rgba(184,244,209,.75); }
 .metroHint i { width: 8px; height: 8px; border-radius: 50%; background: var(--studio-lime); box-shadow: 0 0 0 0 rgba(210,233,155,.6); animation: hintPulse 2s ease-out infinite; }
 .metroFed { margin: 16px 0 0 !important; padding: 12px 14px; max-width: 470px; border-left: 2px solid var(--studio-lime); background: rgba(210,233,155,.07); font-size: 13.5px !important; line-height: 1.6 !important; color: rgba(238,232,213,.82) !important; animation: sceneIn .45s both; }
 .metroFed b { font-weight: 500; color: var(--studio-lime); }
@@ -532,7 +532,7 @@ html:not(.lightOn) .leomadePage .vibeSection { background: linear-gradient(#061e
 .metroInfo h3 { font-size: clamp(30px, 2.8vw, 40px); }
 .metroInfo p { font-size: 16.5px; max-width: 560px; color: rgba(238,232,213,.74); }
 .metroLegend button { font-size: 14px; }
-.metroHint { font-size: 13px; }
+.metroHint { font-size: 14px; }
 
 /* Ferramentas */
 .leoTools { gap: 10px; }

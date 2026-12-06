@@ -6,7 +6,7 @@ import "./toys.css";
 import "./demos.css";
 import "./press.css";
 import { LightArrival, lightArrivalScript, themeScript } from "./components/ModeSwitch";
-import { RevealObserver, ScrollProgress } from "./components/Motion";
+import { ScrollProgress } from "./components/Motion";
 
 export const metadata = {
   title: "LEOMADE | Made with curiosity",
@@ -32,7 +32,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: lightArrivalScript }} />
         {["instrument-serif", "instrument-serif-italic", "inter-regular", "inter-medium"].map(font => <link key={font} rel="preload" href={`/fonts/${font}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
       </head>
-      <body><LightArrival /><ScrollProgress /><RevealObserver />{children}</body>
+      <body><LightArrival /><ScrollProgress />{children}</body>
     </html>
   );
 }

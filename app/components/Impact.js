@@ -139,12 +139,11 @@ export function ReuseMetro() {
   const fed = source === null ? [] : feeds[source].all;
   const nameOf = i => deliveries.find(x => x.id === metroStations[i].id).name;
   return <section className="reuseMetro" id="reaproveitamento" aria-labelledby="metro-title">
-    <div className="metroIntro" data-reveal>
-      <p className="monoLabel">UMA FERRAMENTA PUXA A OUTRA</p>
+    <div className="metroIntro">
       <h2 id="metro-title">Não começo<br /><em>do zero.</em></h2>
       <p>Todo projeto começa do mesmo jeito: ouvindo e entendendo a dor de quem pede. Depois, cada ferramenta deixa peças prontas para a próxima.</p>
       <div className="metroLegend" role="group" aria-label="Destacar uma peça reaproveitada">{reuseLines.map(l => <button key={l.id} style={{ "--line": l.color }} aria-pressed={active === l.id} onClick={() => { setActive(active === l.id ? null : l.id); setSource(null); }}><i />{l.label}<small>{bounds[l.id][2] - 1}×</small></button>)}</div>
-      <p className="metroHint"><i />TOQUE NUMA ESTAÇÃO PARA VER O QUE ELA ALIMENTOU</p>
+      <p className="metroHint"><i />Toque numa estação para ver o que ela alimentou.</p>
       <blockquote><span className="noteLine">Quando alguém de outra frente viu uma ferramenta pronta, pediu uma igual.</span><span className="noteLine">É o indicador de que eu mais gosto.</span></blockquote>
     </div>
     <ol ref={mapRef} className={`metroMap ${active ? "focused" : ""} ${active || source !== null ? "showAll" : ""} ${source !== null ? "routing" : ""}`} aria-label="Ferramentas em ordem aproximada de criação">
@@ -195,12 +194,12 @@ export function ProjectCurriculum() {
   const list = deliveries.filter(d => !area || d.area === area);
   const counts = cvGroups.map(g => deliveries.filter(d => g.match(d.status)).length);
   return <section className="curriculum" id="projetos" aria-labelledby="cv-title">
-    <div className="cvIntro" data-reveal>
-      <div><p className="monoLabel">03 / CURRÍCULO DE PROJETOS</p><h2 id="cv-title">Onde meu trabalho<br /><em>já está rodando.</em></h2></div>
+    <div className="cvIntro">
+      <div><h2 id="cv-title">Onde meu trabalho<br /><em>já está rodando.</em></h2></div>
       <p>Trabalho com transformação de processos e atendo equipes bem diferentes. Aqui está tudo o que já construí, contado sem nomes nem números internos: primeiro o que está em uso, depois o que foi entregue e, por fim, o que ainda está em construção.</p>
     </div>
     <NumbersRow className="impactNumbers cvNumbers" />
-    <div className="cvStatus" data-reveal>
+    <div className="cvStatus">
       <div className="cvBar" aria-hidden="true">{cvGroups.map((g, i) => <i key={g.id} className={g.id} style={{ flexGrow: counts[i] }} />)}</div>
       <div className="cvBarLegend">{cvGroups.map((g, i) => <span key={g.id} className={g.id}><i />{counts[i]} {g.label.toLowerCase()}</span>)}</div>
     </div>

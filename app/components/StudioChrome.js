@@ -26,7 +26,7 @@ export function StudioFooter({ personal = false }) {
   const [tried, setTried] = useState(false);
   const words = ["uma ideia", "um e se?", "uma conversa", "um começo"];
   return <footer className="studioFooter" id="conversa">
-    <div className="footerTop"><span className="monoLabel">PRÓXIMO EXPERIMENTO</span><span className="monoLabel">SÃO PAULO · BRASIL</span></div>
+    <div className="footerTop"><span aria-hidden="true" /><span className="monoLabel">SÃO PAULO · BRASIL</span></div>
     <div className="footerInvitation">
       <h2>Começa com<br /><button className={`sparkWord ${tried ? "tried" : ""}`} onClick={() => { setSpark((spark + 1) % words.length); setTried(true); }} aria-label="Trocar a palavra"><span className="sparkText" key={spark}>{words[spark]}</span>{!tried && <span className="sparkCue" aria-hidden="true"><PixelHand /></span>}</button></h2>
       <div><p>Tem um problema interessante?<br />Uma ideia ainda sem forma?<br />Me conta. Vamos ver o que ela pode virar.</p><div className="contactLinks"><a className="studioButton cream" href={mailto}>Fale comigo <span>↗</span></a><a className="textLink" href={linkedIn} target="_blank" rel="noreferrer">Meu LinkedIn <span>↗</span></a></div><a className="contactEmail" href={mailto}>{email}</a></div>
