@@ -1,4 +1,5 @@
 "use client";
+import BrandEye from "./BrandEye";
 
 import { useEffect, useRef, useState } from "react";
 import { areas, toolTypes, deliveries, reuseLines, reuseStations, impactNumbers, inUseStatuses } from "./impactData";
@@ -42,6 +43,11 @@ export function CountUp({ value }) {
   return <strong ref={ref} aria-label={String(value)}>{String(shown).padStart(2, "0")}</strong>;
 }
 
+
+function CvSummary() {
+  const n = impactNumbers();
+  return <p className="cvSummary"><strong>{n.deliveries} entregas</strong> em {n.areas} áreas, com {n.types} tipos de ferramenta. <strong>{n.inUse} estão em uso hoje.</strong></p>;
+}
 
 function NumbersRow({ className = "impactNumbers" }) {
   const n = impactNumbers();
@@ -140,7 +146,7 @@ export function ReuseMetro() {
   const nameOf = i => deliveries.find(x => x.id === metroStations[i].id).name;
   return <section className="reuseMetro" id="reaproveitamento" aria-labelledby="metro-title">
     <div className="metroIntro">
-      <h2 id="metro-title">Não começo<br /><em>do zero.</em></h2>
+      <BrandEye form="aberto" className="sectionEye" /><h2 id="metro-title">Uma ferramenta puxa a outra</h2>
       <p>Todo projeto começa do mesmo jeito: ouvindo e entendendo a dor de quem pede. Depois, cada ferramenta deixa peças prontas para a próxima.</p>
       <div className="metroLegend" role="group" aria-label="Destacar uma peça reaproveitada">{reuseLines.map(l => <button key={l.id} style={{ "--line": l.color }} aria-pressed={active === l.id} onClick={() => { setActive(active === l.id ? null : l.id); setSource(null); }}><i />{l.label}<small>{bounds[l.id][2] - 1}×</small></button>)}</div>
       <p className="metroHint"><i />Toque numa estação para ver o que ela alimentou.</p>
@@ -195,10 +201,10 @@ export function ProjectCurriculum() {
   const counts = cvGroups.map(g => deliveries.filter(d => g.match(d.status)).length);
   return <section className="curriculum" id="projetos" aria-labelledby="cv-title">
     <div className="cvIntro">
-      <div><h2 id="cv-title">Onde meu trabalho<br /><em>já está rodando.</em></h2></div>
+      <div><BrandEye form="piscada" className="sectionEye" /><h2 id="cv-title">Onde meu trabalho já está rodando</h2></div>
       <p>Trabalho com transformação de processos e atendo equipes bem diferentes. Aqui está tudo o que já construí, contado sem nomes nem números internos: primeiro o que está em uso, depois o que foi entregue e, por fim, o que ainda está em construção.</p>
     </div>
-    <NumbersRow className="impactNumbers cvNumbers" />
+    <CvSummary />
     <div className="cvStatus">
       <div className="cvBar" aria-hidden="true">{cvGroups.map((g, i) => <i key={g.id} className={g.id} style={{ flexGrow: counts[i] }} />)}</div>
       <div className="cvBarLegend">{cvGroups.map((g, i) => <span key={g.id} className={g.id}><i />{counts[i]} {g.label.toLowerCase()}</span>)}</div>

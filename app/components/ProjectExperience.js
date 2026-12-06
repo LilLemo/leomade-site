@@ -1,4 +1,5 @@
 "use client";
+import BrandEye from "./BrandEye";
 
 import { useEffect, useRef, useState } from "react";
 import { projects } from "./projects";
@@ -48,7 +49,7 @@ export default function ProjectExperience({ personal = false }) {
   const lastScroll = useRef(0);
   const nudge = dir => selectorNav.current?.scrollBy({ top: dir * selectorNav.current.clientHeight * .7, behavior: "smooth" });
   return <section className={`projectLab ${paused ? "motionPaused" : ""}`} id="laboratorio" tabIndex={-1} aria-labelledby="lab-title">
-    <div className="labIntro"><div><h2 id="lab-title">{personal ? <>Agora, de perto.<br /><em>Experimente.</em></> : <>É melhor quando<br /><em>você experimenta.</em></>}</h2></div><p>{personal ? "Produtos que criei e cases do trabalho, lado a lado. Escolha um, brinque com o exemplo e entre para ver minhas decisões e onde cada um está." : "Meus projetos começam com um “e se?”. Escolha uma ideia, brinque com o exemplo e veja como estou tirando cada uma do papel."}</p></div>
+    <div className="labIntro"><div>{personal && <BrandEye form="curioso" className="sectionEye" />}<h2 id="lab-title">{personal ? <>Projetos para experimentar</> : <>É melhor quando<br /><em>você experimenta.</em></>}</h2></div><p>{personal ? "Produtos que criei e cases do trabalho, lado a lado. Escolha um, brinque com o exemplo e entre para ver minhas decisões e onde cada um está." : "Meus projetos começam com um “e se?”. Escolha uma ideia, brinque com o exemplo e veja como estou tirando cada uma do papel."}</p></div>
     <div className={`projector tone-${project.color}`} onKeyDown={e => { if (e.target.tagName !== "INPUT" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); choose(index + (e.key === "ArrowRight" ? 1 : -1)); } }}>
       <div className="projectorChrome"><span><i /> PROJETOR DE IDEIAS</span><button onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? "Retomar movimento ▷" : "Pausar movimento Ⅱ"}</button></div>
       <div className="projectorBody"><div className={`indexWrap ${edges.up ? "canUp" : ""} ${edges.down ? "canDown" : ""}`}><button className="indexNudge up" aria-label="Ver ideias acima" tabIndex={-1} onClick={() => nudge(-1)}>↑</button><button className="indexNudge down" aria-label="Ver mais ideias" tabIndex={-1} onClick={() => nudge(1)}>↓</button><nav ref={selectorNav} className="projectIndex" aria-label="Escolher projeto">{collection.map((item, i) => <button key={item.id} className={index === i ? "selected" : ""} aria-pressed={index === i} onClick={() => choose(i)} onFocus={() => choose(i)}><span>{item.number}</span><strong>{item.title}</strong><i>↗</i></button>)}<span className="indexHint">ESCOLHA UMA IDEIA<br />E VEJA O QUE ACONTECE.</span></nav></div>

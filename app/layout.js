@@ -5,6 +5,7 @@ import "./switch.css";
 import "./toys.css";
 import "./demos.css";
 import "./press.css";
+import "./eye.css";
 import { LightArrival, lightArrivalScript, themeScript } from "./components/ModeSwitch";
 import { ScrollProgress } from "./components/Motion";
 
