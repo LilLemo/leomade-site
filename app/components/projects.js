@@ -106,7 +106,7 @@ export const projects = [
     question: "E se uma assistência pudesse cuidar do trabalho sem se perder no papel?",
     problem: "Quero facilitar o acompanhamento dos atendimentos: o que entrou, o que está em diagnóstico e o que já pode ser entregue, sem depender de informações espalhadas.",
     role: "Defini o produto e os fluxos de atendimento. Conduzo o desenvolvimento com agentes de IA, usando especificações, prompts, revisão e testes.",
-    outcome: "O OS Fácil é meu primeiro produto na LEOMADE. Estou desenvolvendo e validando a versão para Windows antes do lançamento comercial. No exemplo, dá para abrir uma OS por tipo de aparelho, andar com o atendimento e ver os relatórios mudarem junto.",
+    outcome: "O OS Fácil é meu primeiro produto na Leomade. Estou desenvolvendo e validando a versão para Windows antes do lançamento comercial. No exemplo, dá para abrir uma OS por tipo de aparelho, andar com o atendimento e ver os relatórios mudarem junto.",
     tags: ["Windows", "Offline", "Ordens de serviço", "Vibe coding"],
   },
   {

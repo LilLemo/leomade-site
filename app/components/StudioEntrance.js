@@ -43,8 +43,9 @@ export default function StudioEntrance({ children }) {
     return () => cancelAnimationFrame(frame);
   }, [revealed]);
 
-  const enter = origin => {
+  const enter = (origin, dest = "studio-start") => {
     if (phase !== "idle") return;
+    destination.current = dest;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setPhase("entered"); return; }
     setCircle(expansionCircle(origin, { width: window.innerWidth, height: window.innerHeight }));
     setPhase("opening");

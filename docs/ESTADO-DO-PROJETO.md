@@ -85,3 +85,17 @@ Commit do código incluído: `deacd3d5323eed7ab05437f5309176e1c554c9e5`.
 ## Atualização (nov/2026)
 
 - O antigo portfólio em /leo foi unificado na página principal. A rota /leo só redireciona para / (app/leo/page.js e vercel.json). As notas acima sobre /leo são históricas.
+
+## Branch `brand-v3-teste` (06/12/2026) · não publicada em produção
+
+Aplicação do brand book v3 para validação no site de teste (preview da Vercel), antes de ir para a `main`.
+
+- Fontes: Bricolage Grotesque (títulos), Geist (texto) e Geist Mono (dados), servidas de `public/fonts` (licenças OFL junto). Itálicos de ênfase desligados: ênfase por cor ou peso.
+- Marca: `app/components/BrandMark.js` com o símbolo, o logo completo (nome em curvas) e o olho que acorda. Novo favicon em `app/icon.svg` (grade de 32).
+- Abertura: nova primeira tela com a situação de quem procura a Leomade, horizonte atravessando a página e o olho nascendo e abrindo uma vez. Com movimento reduzido, aparece o olho Aberto estático.
+- Estudo de caso hipotético (auditoria de despesas, dados simulados) em `app/components/CaseAuditoria.js`, com a tela de produto e o botão "Abrir comprovantes". Acessível por "Ver um caso".
+- Nome escrito como "Leomade" nos textos e "leomade" no logo. Rótulos numerados das seções de trajetória e método removidos.
+- Estilos novos em `app/brand-v3.css`, carregado por último.
+
+Testes: build `npm run build:next` passou. Chrome (Playwright) em 1440×900 e 390×844 sem erros de console e sem rolagem horizontal; botões "Ver um caso", "Abrir comprovantes" e "Marcar como legítimo" funcionando; olho com movimento reduzido igual ao quadro final da animação (0,017% de pixels diferentes).
+Pendente: Safari/iOS e Firefox, gestos em celular real, revisão visual das seções antigas (cases, metrô, currículo) com a fonte nova e rótulos em caixa alta ainda presentes em componentes internos.

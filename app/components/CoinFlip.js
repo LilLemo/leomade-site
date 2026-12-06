@@ -32,8 +32,8 @@ const intro = { kind: "intro" };
 const pick = (list, avoid) => { const pool = list.filter(item => item !== avoid); return pool[Math.floor(Math.random() * pool.length)]; };
 
 const arcs = {
-  intro: ["LEOMADE · MADE WITH CURIOSITY", "TOQUE PARA JOGAR"],
-  cara: ["CARA · LADO HUMANO", "LEOMADE · MMXXVI"],
+  intro: ["Leomade · MADE WITH CURIOSITY", "TOQUE PARA JOGAR"],
+  cara: ["CARA · LADO HUMANO", "Leomade · MMXXVI"],
   coroa: ["COROA · LADO IA", "FEITO EM CONVERSA"],
 };
 

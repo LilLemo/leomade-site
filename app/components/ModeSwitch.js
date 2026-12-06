@@ -6,7 +6,7 @@ const KEY = "leomade-light-switch";
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const curtainCopy = {
   light: ["Acendendo a luz.", "SOBRE MIM"],
-  dark: ["Apagando a luz.", "ESTÚDIO LEOMADE"],
+  dark: ["Apagando a luz.", "ESTÚDIO Leomade"],
 };
 
 // Runs in <head>, before the first paint of the arriving page, so the curtain is already there.

@@ -142,7 +142,7 @@ export function StampDesk() {
   };
 
   const receiptBody = <div className="receiptPaper">
-    <b>LEOMADE</b><span>CONFERÊNCIA 01/11</span><span>5 títulos lidos</span><span>3 corrigidos</span><span>R$ 7.810,30</span><span className="ok">pronto ✓</span>
+    <b>Leomade</b><span>CONFERÊNCIA 01/11</span><span>5 títulos lidos</span><span>3 corrigidos</span><span>R$ 7.810,30</span><span className="ok">pronto ✓</span>
   </div>;
 
   const cellOf = (r, cell, text, reveal) => {

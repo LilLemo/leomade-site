@@ -1,17 +1,35 @@
 "use client";
-import EyeEasterEgg from "./EyeEasterEgg";
+import { Lockup, WakingEye } from "./BrandMark";
+import { mailto } from "./StudioChrome";
 
-export function CuriosityEye({ className = "" }) {
-  return <svg className={className} viewBox="0 0 80 48" fill="none" aria-hidden="true"><path d="M5 24C14 11 25 5 40 5s26 6 35 19c-9 13-20 19-35 19S14 37 5 24Z" stroke="currentColor" strokeWidth="2" /><circle cx="40" cy="24" r="11" stroke="currentColor" strokeWidth="2" /><circle cx="40" cy="24" r="4" fill="currentColor" /><circle cx="43" cy="21" r="1.5" fill="var(--eye-highlight, #eee8d5)" /></svg>;
-}
+// Mantido para outros componentes que importam o olho antigo.
+export { EyeMark as CuriosityEye } from "./BrandMark";
+
+const situations = [
+  "O fechamento exige juntar planilhas de três sistemas, e só uma pessoa sabe fazer.",
+  "A aprovação de um pagamento se perde entre e-mail, Teams e WhatsApp.",
+  "Toda manhã alguém monta o mesmo relatório na mão e manda um print.",
+  "Existe um dado que todo mundo usa e ninguém confia.",
+];
 
 export default function StudioHero({ onEnter, opening = false }) {
-  return <section className={`curiosityHome ${opening ? "opening" : ""}`} aria-labelledby="curiosity-title">
-    <header className="curiosityHeader"><a className="studioBrand" href="/" aria-label="LEOMADE, início">leomade<span>✳</span></a><span>MADE WITH CURIOSITY</span></header>
-    <div className="curiosityBody"><div className="curiosityCopy"><h1 id="curiosity-title">A curiosidade<br />é só o <em>começo.</em></h1><p><span className="noteLine">Crio ferramentas de dados, automação e IA que resolvem gargalos reais de empresas.</span></p>
-      <button className="curiosityEnter" onClick={e => { const rect = e.currentTarget.querySelector("svg").getBoundingClientRect(); onEnter({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }); }} disabled={opening}><span>Mergulhe na curiosidade</span><CuriosityEye className="entryEye" /></button>
-    </div><div className="curiosityLens" aria-hidden="true"><i /><i /><EyeEasterEgg /></div></div>
-    <footer className="curiosityBottom" aria-hidden="true" />
-    
+  const go = (e, dest) => { const r = e.currentTarget.getBoundingClientRect(); onEnter({ x: r.left + r.width / 2, y: r.top + r.height / 2 }, dest); };
+  return <section className={`curiosityHome v3Hero ${opening ? "opening" : ""}`} aria-labelledby="curiosity-title">
+    <header className="curiosityHeader"><a className="studioBrand" href="/" aria-label="leomade, início"><Lockup /></a></header>
+    <div className="v3HeroCopy">
+      <h1 id="curiosity-title">Quando o fechamento do mês depende de juntar planilhas na mão.</h1>
+      <p>Eu entro nessa hora. Olho como o processo acontece de verdade, acho onde ele trava e construo a ferramenta que tira esse trabalho do caminho.</p>
+      <div className="v3HeroActions">
+        <a className="v3Button" href={mailto}>Me conta onde trava</a>
+        <button type="button" className="v3Link" onClick={e => go(e, "caso-auditoria")} disabled={opening}>Ver um caso</button>
+        <button type="button" className="v3Quiet" onClick={e => go(e, "studio-start")} disabled={opening}>Entrar no estúdio</button>
+      </div>
+    </div>
+    <div className="v3Horizon" aria-hidden="true"><span className="v3HorizonLine" /><WakingEye className="v3HeroEye" /></div>
+    <div className="v3Situations">
+      <h2>Talvez você esteja aqui</h2>
+      <ul>{situations.map(s => <li key={s}>{s}</li>)}</ul>
+    </div>
+    <p className="v3Signature">A curiosidade é só o começo.</p>
   </section>;
 }
