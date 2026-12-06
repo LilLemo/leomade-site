@@ -84,10 +84,14 @@ a { color: inherit; text-decoration: none; }
 .nav nav { margin-left: auto; display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 500; }
 .nav nav a { opacity: 1; }
 .navKey { min-width: 78px; padding: 11px 16px 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: rgba(255,255,255,.78); background: #111916; box-shadow: inset 0 1px 1px rgba(255,255,255,.18), 0 4px 0 #020706, 0 7px 15px rgba(0,0,0,.24); text-align: center; transform: translateY(-2px); transition: color .18s ease, transform .18s ease, box-shadow .18s ease, background .18s ease; }
-.navKey:hover, .navKey:focus-visible { color: white; background: #1b2722; transform: translateY(1px); box-shadow: inset 0 1px 1px rgba(255,255,255,.18), 0 1px 0 #020706, 0 4px 9px rgba(0,0,0,.2); }
+.navKey:focus-visible { color: white; background: #1b2722; transform: translateY(1px); box-shadow: inset 0 1px 1px rgba(255,255,255,.18), 0 1px 0 #020706, 0 4px 9px rgba(0,0,0,.2); }
+@media (hover: hover) and (pointer: fine) {
+.navKey:hover { color: white; background: #1b2722; transform: translateY(1px); box-shadow: inset 0 1px 1px rgba(255,255,255,.18), 0 1px 0 #020706, 0 4px 9px rgba(0,0,0,.2); } }
 .navKeyActive { color: white; background: #26362f; }
 .navKey.navKeyMint { color: var(--ink); background: var(--mint); border-color: rgba(184,244,209,.75); box-shadow: inset 0 1px 1px rgba(255,255,255,.75), 0 4px 0 #39775a, 0 8px 18px rgba(0,0,0,.22); }
-.navKey.navKeyMint:hover, .navKey.navKeyMint:focus-visible { color: var(--ink); background: #d2f8e2; box-shadow: inset 0 1px 1px rgba(255,255,255,.8), 0 1px 0 #39775a, 0 4px 9px rgba(0,0,0,.18); }
+.navKey.navKeyMint:focus-visible { color: var(--ink); background: #d2f8e2; box-shadow: inset 0 1px 1px rgba(255,255,255,.8), 0 1px 0 #39775a, 0 4px 9px rgba(0,0,0,.18); }
+@media (hover: hover) and (pointer: fine) {
+.navKey.navKeyMint:hover { color: var(--ink); background: #d2f8e2; box-shadow: inset 0 1px 1px rgba(255,255,255,.8), 0 1px 0 #39775a, 0 4px 9px rgba(0,0,0,.18); } }
 .status { justify-self: end; padding: 11px 14px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: rgba(255,255,255,.035); font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
 .status i { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: var(--mint); margin-right: 7px; box-shadow: 0 0 0 5px rgba(184,244,209,.12); }
 
@@ -122,11 +126,17 @@ a { color: inherit; text-decoration: none; }
 .primaryButton { display: inline-flex; align-items: center; justify-content: space-between; min-width: 205px; gap: 28px; padding: 16px 20px; border-radius: 14px; font-size: 13px; font-weight: 500; }
 .primaryButton span { font-size: 18px; }
 .keyButton { position: relative; border: 1px solid rgba(255,255,255,.32); box-shadow: inset 0 2px 1px rgba(255,255,255,.55), 0 8px 0 #012319, 0 15px 30px rgba(0,0,0,.24); transform: translateY(0); transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-.keyButton:hover, .keyButton:focus-visible { transform: translateY(4px); box-shadow: inset 0 2px 1px rgba(255,255,255,.6), 0 4px 0 #012319, 0 9px 18px rgba(0,0,0,.2); }
+.keyButton:focus-visible { transform: translateY(4px); box-shadow: inset 0 2px 1px rgba(255,255,255,.6), 0 4px 0 #012319, 0 9px 18px rgba(0,0,0,.2); }
+@media (hover: hover) and (pointer: fine) {
+.keyButton:hover { transform: translateY(4px); box-shadow: inset 0 2px 1px rgba(255,255,255,.6), 0 4px 0 #012319, 0 9px 18px rgba(0,0,0,.2); } }
 .keyButtonMint { color: var(--ink); background: var(--mint); }
-.keyButtonMint:hover, .keyButtonMint:focus-visible { background: #d0f8e1; }
+.keyButtonMint:focus-visible { background: #d0f8e1; }
+@media (hover: hover) and (pointer: fine) {
+.keyButtonMint:hover { background: #d0f8e1; } }
 .keyButtonLight { color: #07110e; background: rgba(242,240,232,.92); border-color: rgba(255,255,255,.72); box-shadow: inset 0 2px 1px white, 0 8px 0 rgba(4,27,22,.72), 0 15px 30px rgba(0,0,0,.28); }
-.keyButtonLight:hover, .keyButtonLight:focus-visible { background: white; box-shadow: inset 0 2px 1px white, 0 4px 0 rgba(4,27,22,.72), 0 9px 18px rgba(0,0,0,.24); }
+.keyButtonLight:focus-visible { background: white; box-shadow: inset 0 2px 1px white, 0 4px 0 rgba(4,27,22,.72), 0 9px 18px rgba(0,0,0,.24); }
+@media (hover: hover) and (pointer: fine) {
+.keyButtonLight:hover { background: white; box-shadow: inset 0 2px 1px white, 0 4px 0 rgba(4,27,22,.72), 0 9px 18px rgba(0,0,0,.24); } }
 
 .kineticPanel { width: min(100%, 640px); justify-self: end; overflow: hidden; border: 1px solid rgba(255,255,255,.17); border-radius: 24px; background: rgba(2,17,14,.62); box-shadow: 0 36px 100px rgba(0,0,0,.28); }
 .panelChrome { min-height: 58px; padding: 0 19px; display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 16px; align-items: center; border-bottom: 1px solid rgba(255,255,255,.12); color: rgba(243,241,233,.55); font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }

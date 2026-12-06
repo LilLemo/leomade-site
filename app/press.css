@@ -1,0 +1,14 @@
+/* Press feedback: pressable controls sink slightly while held.
+   Uses the individual `scale` property so it composes with each element's own transform.
+   Elements with their own :active design (lightSwitch, bell, embatePlay, primaryAction, elevator floors)
+   and the coin, seats and eye keep their own behavior. */
+:root { --ease-out: cubic-bezier(.23, 1, .32, 1); }
+
+:is(button, [role="button"], .studioButton, .textLink, .navContact, .contactEmail, .ghostAction, .embateLiveLink, .demoButton, .curiosityEnter):not(:disabled):not([aria-disabled="true"]):not(.lightSwitch, .bell, .embatePlay, .primaryAction, .floor, .coin, .seat, .lensTool, .lensEye, .menuToggle):active {
+  scale: .97;
+  transition: scale 120ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(button, [role="button"], .studioButton, .textLink, .navContact, .contactEmail, .ghostAction, .embateLiveLink, .demoButton, .curiosityEnter):active { scale: none; }
+}

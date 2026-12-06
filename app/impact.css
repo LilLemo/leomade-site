@@ -29,15 +29,20 @@ html.lightOn .scrollProgress { background: #497549; box-shadow: none; }
 .impactMatrix { border-collapse: separate; border-spacing: 0; width: 100%; }
 .impactMatrix thead th { padding: 0 0 12px; }
 .impactMatrix thead th button { display: grid; place-items: center; width: 40px; height: 40px; margin: auto; border: 1px solid transparent; border-radius: 8px; background: none; color: rgba(184,244,209,.75); transition: background .25s, color .25s, border-color .25s; }
-.impactMatrix thead th button:hover { border-color: rgba(184,244,209,.35); }
+@media (hover: hover) and (pointer: fine) {
+.impactMatrix thead th button:hover { border-color: rgba(184,244,209,.35); } }
 .impactMatrix thead th button.active { background: var(--studio-lime); color: #0f3326; }
 .impactMatrix .typeIcon { width: 20px; height: 20px; }
 .impactMatrix tbody tr { transition: background .25s; }
-.impactMatrix tbody tr:hover, .impactMatrix tbody tr.rowActive { background: rgba(184,244,209,.05); }
+.impactMatrix tbody tr.rowActive { background: rgba(184,244,209,.05); }
+@media (hover: hover) and (pointer: fine) {
+.impactMatrix tbody tr:hover { background: rgba(184,244,209,.05); } }
 .impactMatrix tbody th { text-align: left; font-weight: 400; border-top: 1px solid var(--board-line); }
 .impactMatrix tbody th button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; padding: 8px 14px 8px 0; border: 0; background: none; color: rgba(238,232,213,.82); font-size: 14px; text-align: left; }
 .impactMatrix tbody th button small { font: 9px ui-monospace, monospace; color: rgba(184,244,209,.6); }
-.impactMatrix tbody th button:hover, .impactMatrix tbody th button.active { color: var(--studio-lime); }
+.impactMatrix tbody th button.active { color: var(--studio-lime); }
+@media (hover: hover) and (pointer: fine) {
+.impactMatrix tbody th button:hover { color: var(--studio-lime); } }
 .impactMatrix td { width: 52px; text-align: center; border-top: 1px solid var(--board-line); transition: opacity .3s; }
 .impactMatrix td.muted { opacity: .22; }
 .dot { display: grid; place-items: center; width: 44px; height: 44px; margin: auto; border: 0; padding: 0; background: none; }
@@ -45,12 +50,14 @@ html.lightOn .scrollProgress { background: #497549; box-shadow: none; }
 .dot.n1 > i { width: 11px; height: 11px; }
 .dot.n2 > i { width: 17px; height: 17px; }
 .dot.n3 > i { width: 23px; height: 23px; }
-.dot:hover > i { transform: scale(1.25); box-shadow: 0 0 18px rgba(184,244,209,.5); }
+@media (hover: hover) and (pointer: fine) {
+.dot:hover > i { transform: scale(1.25); box-shadow: 0 0 18px rgba(184,244,209,.5); } }
 .dot.active > i { background: var(--studio-lime); box-shadow: 0 0 0 5px rgba(210,233,155,.2), 0 0 22px rgba(210,233,155,.45); }
 .dot.empty { width: 4px; height: 4px; border-radius: 50%; background: rgba(238,232,213,.16); }
 .typeLegend { list-style: none; margin: 0; padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
 .typeLegend button { display: grid; grid-template-columns: 22px 1fr; gap: 14px; align-items: start; width: 100%; padding: 11px 12px; border: 0; border-radius: 7px; background: none; color: rgba(238,232,213,.75); text-align: left; transition: background .25s, color .25s; }
-.typeLegend button:hover { background: rgba(184,244,209,.06); }
+@media (hover: hover) and (pointer: fine) {
+.typeLegend button:hover { background: rgba(184,244,209,.06); } }
 .typeLegend button.active { background: rgba(210,233,155,.12); color: var(--studio-lime); }
 .typeLegend .typeIcon { width: 20px; height: 20px; color: var(--mint); margin-top: 1px; }
 .typeLegend b { display: block; font-weight: 500; font-size: 13px; margin-bottom: 3px; }
@@ -58,10 +65,12 @@ html.lightOn .scrollProgress { background: #497549; box-shadow: none; }
 .impactStatusBar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; margin: 38px 0 18px; font: 11px/1.5 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #46634d; }
 .impactStatusBar b { font-weight: 400; color: #173f30; }
 .impactStatusBar button { min-height: 44px; padding: 8px 16px; border: 1px solid #9bb292; border-radius: 99px; background: none; color: #173f30; font: inherit; letter-spacing: .06em; }
-.impactStatusBar button:hover { background: #173f30; color: #eee8d5; }
+@media (hover: hover) and (pointer: fine) {
+.impactStatusBar button:hover { background: #173f30; color: #eee8d5; } }
 .impactCards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .impactCard { display: flex; flex-direction: column; padding: 26px 26px 22px; border: 1px solid #a9bc9e; border-radius: 10px; background: rgba(247,244,232,.72); animation: cardIn .6s cubic-bezier(.2,.75,.25,1) both; animation-delay: calc(min(var(--i), 8) * 45ms); transition: transform .3s, box-shadow .3s, background .3s; }
-.impactCard:hover { transform: translateY(-4px); background: #f6f2e3; box-shadow: 0 22px 40px rgba(23,63,48,.1); }
+@media (hover: hover) and (pointer: fine) {
+.impactCard:hover { transform: translateY(-4px); background: #f6f2e3; box-shadow: 0 22px 40px rgba(23,63,48,.1); } }
 .impactCardMeta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 9.5px/1.4 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #527452; }
 .impactType { display: inline-flex; align-items: center; gap: 6px; }
 .impactType .typeIcon { width: 15px; height: 15px; }
@@ -78,12 +87,15 @@ html.lightOn .scrollProgress { background: #497549; box-shadow: none; }
 .impactReuse span { display: block; margin-bottom: 7px; font: normal 9px/1.4 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #6a8a68; }
 .impactCase { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-top: 16px; padding: 10px 0 0; border: 0; border-top: 1px solid #c2cfb5; background: none; color: #173f30; font-size: 13px; }
 .impactCase i { font-style: normal; transition: transform .25s; }
-.impactCase:hover i { transform: translate(3px, -3px); }
+@media (hover: hover) and (pointer: fine) {
+.impactCase:hover i { transform: translate(3px, -3px); } }
 
 .impactMore { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 64px; margin-top: 16px; padding: 18px 26px; border: 1px dashed #9bb292; border-radius: 10px; background: none; color: #173f30; font-size: 14px; transition: background .25s, color .25s; }
 .impactMore span { font: 11px ui-monospace, monospace; letter-spacing: .08em; color: #527452; }
-.impactMore:hover { background: #173f30; color: #eee8d5; border-style: solid; }
-.impactMore:hover span { color: var(--studio-lime); }
+@media (hover: hover) and (pointer: fine) {
+.impactMore:hover { background: #173f30; color: #eee8d5; border-style: solid; } }
+@media (hover: hover) and (pointer: fine) {
+.impactMore:hover span { color: var(--studio-lime); } }
 
 /* Reuse metro */
 .reuseMetro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 7vw; padding: 130px 5vw 120px; color: #eee8d5; background: radial-gradient(ellipse at 20% 15%, #185442 0%, #0b3b2e 45%, #071f18 100%); }
@@ -96,7 +108,8 @@ html.lightOn .scrollProgress { background: #497549; box-shadow: none; }
 .metroLegend button { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 8px 14px 8px 11px; border: 1px solid rgba(238,232,213,.2); border-radius: 99px; background: none; color: rgba(238,232,213,.85); font-size: 12px; transition: background .25s, color .25s, border-color .25s; }
 .metroLegend button i { width: 18px; height: 4px; border-radius: 3px; background: var(--line); }
 .metroLegend button small { font: 9px ui-monospace, monospace; opacity: .55; }
-.metroLegend button:hover { border-color: var(--line); }
+@media (hover: hover) and (pointer: fine) {
+.metroLegend button:hover { border-color: var(--line); } }
 .metroLegend button[aria-pressed="true"] { background: var(--line); border-color: var(--line); color: #0b3b2e; }
 .metroLegend button[aria-pressed="true"] i { background: #0b3b2e; }
 .metroIntro blockquote { margin: 0; max-width: 440px; padding-left: 22px; border-left: 2px solid var(--studio-lime); font: italic 400 27px/1.25 var(--font-display); color: #eee8d5; }
@@ -112,7 +125,8 @@ html.lightOn .scrollProgress { background: #497549; box-shadow: none; }
 .metroTrack.stops > i { display: block; position: absolute; top: var(--stop-y); left: 50%; width: 15px; height: 15px; transform: translate(-50%, -50%); border-radius: 50%; background: #0b3b2e; border: 3.5px solid var(--line); z-index: 1; transition: transform .3s; }
 .metroTrack { transition: opacity .35s; }
 .metroTrack.faded { opacity: .1; }
-.metroStop:hover .metroTrack.stops > i { transform: translate(-50%, -50%) scale(1.2); }
+@media (hover: hover) and (pointer: fine) {
+.metroStop:hover .metroTrack.stops > i { transform: translate(-50%, -50%) scale(1.2); } }
 .metroInfo { padding: 28px 0 34px; border-top: 1px solid rgba(238,232,213,.12); }
 .metroStop:first-child .metroInfo { border-top: 0; }
 .metroInfo > span { font: 9.5px/1.5 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: rgba(184,244,209,.7); }
@@ -121,7 +135,8 @@ html.lightOn .scrollProgress { background: #497549; box-shadow: none; }
 .metroPieces { display: flex; gap: 5px; margin-top: 16px; }
 .metroPieces i { width: 22px; height: 4px; border-radius: 3px; background: var(--line); }
 .metroInfo button { display: inline-flex; min-height: 44px; align-items: center; margin-top: 10px; padding: 0; border: 0; border-bottom: 1px solid rgba(238,232,213,.3); background: none; color: #eee8d5; font-size: 13px; }
-.metroInfo button:hover { color: var(--studio-lime); }
+@media (hover: hover) and (pointer: fine) {
+.metroInfo button:hover { color: var(--studio-lime); } }
 .metroStop.dim .metroInfo { opacity: .3; }
 
 
@@ -131,7 +146,8 @@ html.lightOn .scrollProgress { background: #497549; box-shadow: none; }
 .dialogNext > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .dialogNext button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--studio-line); border-radius: 99px; background: none; color: rgba(238,232,213,.82); font-size: 12px; }
 .dialogNext button small { font: 9px ui-monospace, monospace; opacity: .55; }
-.dialogNext button:hover { background: #eee8d5; color: #0b3b2e; }
+@media (hover: hover) and (pointer: fine) {
+.dialogNext button:hover { background: #eee8d5; color: #0b3b2e; } }
 
 /* Treemap demo */
 .treemapVisual { padding: 24px 24px 18px; background: #2a1d18; color: #f4d8cb; }
@@ -149,7 +165,8 @@ html.lightOn .scrollProgress { background: #497549; box-shadow: none; }
 .treemapBlock strong { font: 400 clamp(20px, 2.4vw, 34px)/1 var(--font-display); }
 .treemapBlock span { font-size: 10px; line-height: 1.25; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .treemapBlock i { font: normal 7.5px ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
-.treemapBlock:hover { filter: brightness(1.07); }
+@media (hover: hover) and (pointer: fine) {
+.treemapBlock:hover { filter: brightness(1.07); } }
 .treemapBlock.open { box-shadow: inset 0 0 0 2px #fff6ef; }
 .treemapDetail { margin-top: 16px; }
 .treemapDetail > span { font: 9px ui-monospace, monospace; letter-spacing: .1em; opacity: .6; }
