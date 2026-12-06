@@ -139,33 +139,45 @@ body { font-family: var(--font-body); }
 @media (prefers-reduced-motion: reduce) { .leo-eye * { animation: none !important; } }
 
 /* Estudo de caso hipotético + tela de produto (brand book, seções 10 e 11) */
-.v3Case { background: var(--papel); color: var(--floresta); padding: clamp(64px, 9vw, 120px) max(4.5vw, 24px); display: flex; flex-direction: column; gap: 32px; --eye-iris: var(--floresta); }
-.v3Case:focus { outline: none; }
-.v3Badges { display: flex; gap: 10px; flex-wrap: wrap; }
-.v3Badge { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--creme); color: var(--floresta); font: 500 14px var(--font-body); }
+.v3Badge { display: inline-block; justify-self: start; padding: 6px 12px; border-radius: 999px; background: var(--creme); color: var(--floresta); font: 500 14px var(--font-body); }
 .v3Badge.lime { background: var(--lima); }
-.v3Case h2 { margin: 0; max-width: 980px; font: 700 clamp(36px, 4.6vw, 64px)/1 var(--font-display) !important; letter-spacing: -.03em; }
-.v3Steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; }
-.v3Steps article { padding-top: 16px; border-top: 2px solid var(--floresta); }
-.v3Steps h3 { margin: 0 0 8px; font: 600 22px/1.15 var(--font-display) !important; letter-spacing: -.02em; }
-.v3Steps p { margin: 0; font: 400 16px/1.55 var(--font-body); color: rgba(11, 59, 46, .88); max-width: 62ch; }
-.v3Screen { border-radius: 18px; background: var(--creme); border: 1px solid var(--divisoria); padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 12px; max-width: 980px; }
-.v3ScreenTop { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.v3ScreenTitle { font: 600 clamp(22px, 2.2vw, 28px)/1.1 var(--font-display); letter-spacing: -.02em; }
-.v3Reason { margin: 0; font: 600 18px/1.35 var(--font-body); }
-.v3Counter { margin: 0; font: 400 15px/1.45 var(--font-body); color: rgba(11, 59, 46, .85); }
-.v3Records { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.v3Record { border-radius: 14px; background: var(--papel); border: 1px solid var(--divisoria); overflow: hidden; }
-.v3Record h4 { margin: 0; padding: 12px 14px; font: 600 15px var(--font-body); }
-.v3Record dl { margin: 0; }
-.v3Record dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px; border-top: 1px solid var(--divisoria); }
-.v3Record dl > div.same { background: rgba(210, 233, 155, .45); }
-.v3Record dt { font: 500 14px var(--font-body); color: rgba(11, 59, 46, .72); }
-.v3Record dd, .v3Mono { margin: 0; font: 400 15px var(--font-mono); font-variant-numeric: tabular-nums; }
-.v3Receipts { border-radius: 12px; border: 1px solid var(--divisoria); background: var(--papel); padding: 12px 14px; }
-.v3Receipts p { margin: 4px 0; font: 400 15px/1.45 var(--font-body); }
-.v3Hint { font-weight: 600 !important; }
-.v3Actions { display: flex; gap: 12px 16px; flex-wrap: wrap; align-items: center; }
-.v3Decision { margin: 0; font: 600 15px var(--font-body); }
-.v3Note { margin: 0; font: 400 14px var(--font-body); color: rgba(11, 59, 46, .72); }
-@media (max-width: 760px) { .v3Steps, .v3Records { grid-template-columns: 1fr; } }
+
+/* Caso real: pouco texto, uma demonstração que se entende sem ler. */
+.caseReal { background: var(--papel); color: var(--floresta); padding: clamp(72px, 9vw, 128px) max(4.5vw, 24px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 5vw, 80px) clamp(40px, 6vw, 96px); align-items: start; }
+.caseReal:focus { outline: none; }
+.caseStory { display: grid; gap: 24px; }
+.caseReal h2 { margin: 0; font: 700 clamp(36px, 4.2vw, 60px)/1 var(--font-display) !important; letter-spacing: -.035em; text-wrap: balance; }
+.caseBeats { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 18px; }
+.caseBeats li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding-top: 14px; border-top: 1px solid var(--divisoria); }
+.caseBeats strong { font: 600 16px/1.4 var(--font-display); }
+.caseBeats p { margin: 0; font: 400 16px/1.55 var(--font-body); color: rgba(11, 59, 46, .86); max-width: 48ch; }
+
+.caseDemo { border-radius: 20px; background: var(--floresta); color: var(--creme); padding: clamp(18px, 2.2vw, 28px); display: grid; gap: 14px; box-shadow: 0 24px 60px rgba(11, 59, 46, .18); }
+.caseDemoTop { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.caseDemoTop span { font: 600 20px var(--font-display); letter-spacing: -.01em; }
+.caseDemoTop small { font: 400 13px var(--font-mono); color: rgba(238, 232, 213, .6); }
+.caseRows { list-style: none; margin: 0; padding: 0; display: grid; }
+.caseRows li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 12px 4px; border-top: 1px solid rgba(238, 232, 213, .14); transition: background 220ms var(--ease-out); }
+.caseMark { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(238, 232, 213, .4); transition: background 200ms var(--ease-out), border-color 200ms var(--ease-out), transform 200ms var(--ease-out); transition-delay: calc(var(--i) * 70ms); }
+.caseWho { display: grid; gap: 2px; font: 500 15px var(--font-body); }
+.caseWho small { font: 400 13px var(--font-body); color: rgba(238, 232, 213, .62); }
+.caseValue { font: 400 15px var(--font-mono); font-variant-numeric: tabular-nums; }
+.caseRows li.ok .caseMark { background: var(--menta); border-color: var(--menta); }
+.caseRows li.bad { background: rgba(210, 233, 155, .1); }
+.caseRows li.bad .caseMark { background: var(--lima); border-color: var(--lima); transform: scale(1.15); }
+.caseIssue { grid-column: 2 / -1; font: 500 14px/1.35 var(--font-body); color: var(--lima); animation: caseIn 260ms var(--ease-out) both; animation-delay: calc(var(--i) * 70ms); }
+.caseDemoFoot { display: flex; justify-content: space-between; align-items: center; gap: 14px 20px; flex-wrap: wrap; padding-top: 6px; }
+.caseDemoFoot p { margin: 0; font: 500 15px/1.4 var(--font-body); max-width: 32ch; }
+.caseDemo .v3Button { background: var(--menta); color: var(--floresta); }
+@keyframes caseIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.caseLeftOut { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 96px); padding-top: 28px; border-top: 2px solid var(--floresta); }
+.caseLeftOut h3 { margin: 0; font: 700 clamp(22px, 2vw, 28px)/1.1 var(--font-display) !important; letter-spacing: -.02em; }
+.caseLeftOut p { margin: 0; font: 400 17px/1.55 var(--font-body); max-width: 56ch; }
+.caseNote { grid-column: 1 / -1; margin: -16px 0 0; font: 400 14px var(--font-body); color: rgba(11, 59, 46, .68); }
+@media (max-width: 860px) {
+  .caseReal, .caseLeftOut { grid-template-columns: 1fr; }
+  .caseLeftOut { gap: 10px; }
+  .caseBeats li { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .caseMark, .caseIssue, .caseRows li { transition: none; animation: none; } }

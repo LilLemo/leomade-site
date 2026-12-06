@@ -7,12 +7,12 @@ import { ProjectDetailProvider } from "./components/ProjectDetail";
 import { ReuseMetro, ProjectCurriculum } from "./components/Impact";
 import CoinFlip from "./components/CoinFlip";
 import Ribbon from "./components/Ribbon";
-import CaseAuditoria from "./components/CaseAuditoria";
+import CasePagamentos from "./components/CasePagamentos";
 
 export default function Home() {
   return <StudioEntrance><ProjectDetailProvider><StudioHeader />
     <section className="studioWelcome" id="inicio"><h1 id="studio-start" tabIndex={-1}>Transformo perguntas{" "}em<br /><em>possibilidades.</em></h1><div className="welcomeBottom"><p><span className="noteLine">Sou bacharel em Ciência da Computação, estudo Inteligência Artificial e trabalho com transformação de processos.</span><span className="noteLine">Conecto processos, dados e tecnologia e, dirigindo IA, construo ferramentas para finanças, marketing, comunicação e comercial.</span></p><div className="welcomeLinks"><a className="textLink" href="#laboratorio">Experimente meus projetos <span>↓</span></a><a className="textLink" href={linkedIn} target="_blank" rel="noreferrer">Meu LinkedIn <span>↗</span></a></div></div></section>
-    <CaseAuditoria />
+    <CasePagamentos />
     <Ribbon />
     <ProcessJourney />
     <ProjectExperience personal />
