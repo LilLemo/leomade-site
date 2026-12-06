@@ -40,8 +40,7 @@ lt=lambda s: f".lightOn .leomadePage {s}"
 # ---------- ESCURO: alterna fundo, mais fundo e levemente aceso, sempre emendando a cor da borda ----------
 R(dk(".studioWelcome"), f"background: {grad(F+' 0%', mix(F,LIFT,.7)+' 45%', F+' 100%')};")
 CASE_F="var(--fade)"
-R(dk(".caseReal"), "--fade: clamp(300px, 26vw, 360px); padding-top: calc(var(--fade) * .95); padding-bottom: calc(var(--fade) * .95); background: " +
-  grad(*fade(F,P,"0px",CASE_F,9), *[s.replace("calc(", "calc(100% - ") for s in []], P+" calc(100% - var(--fade))", *[f"{mix(P,F,ease(i/8))} calc(100% - var(--fade) + var(--fade) * {i/8:.3f})" for i in range(1,9)]) + ";")
+R(dk(".caseReal"), f"background: {grad(F+' 0%', mix(F,LIFT,.8)+' 50%', F+' 100%')};")
 R(dk(".curiosityRibbon"), f"background: {F};")
 J="340px"
 R(dk(".leoProcessJourney"), "background: "+grad(*fade(F,N,"0px",J,7), *[f"{mix(N,D,ease(i/6))} calc(100% - {J} + {J} * {i/6:.3f})" for i in range(7)])+";")
@@ -52,13 +51,13 @@ R(dk(".leoTrajectory"), f"background: {grad(D+' 0%', mix(D,LIFT,.75)+' 50%', D+'
 R(dk(".leoMethod"), f"background: {grad(D+' 0%', mix(D,N,.55)+' 100%')};")
 R(dk(".vibeSection"), f"background: {grad(mix(D,N,.55)+' 0%', mix(E,LIFT,.6)+' 50%', '#071e17 100%')};")
 
-# ---------- CLARO: creme e sálvia se revezam; as duas ilhas escuras entram e saem devagar ----------
+# ---------- CLARO: creme e sálvia se revezam; sem ilhas escuras: cada modo fica na sua própria paleta ----------
 R(lt(".studioWelcome"), f"background: {grad(C+' 0%', S+' 100%')};")
 R(lt(".caseReal"), "--fade: clamp(200px, 22vw, 300px); background: "+grad(*fade(S,P,"0px","var(--fade)",7), P+" calc(100% - var(--fade))", *[f"{mix(P,S,ease(i/6))} calc(100% - var(--fade) + var(--fade) * {i/6:.3f})" for i in range(1,7)])+";")
 R(lt(".curiosityRibbon"), f"background: {S};")
-R(lt(".leoProcessJourney"), "background: "+grad(*fade(S,G,"0px",J,9), *[f"{mix(G,C,ease(i/8))} calc(100% - {J} + {J} * {i/8:.3f})" for i in range(9)])+";")
+R(lt(".leoProcessJourney"), f"background: {grad(S+' 0%', S2+' 35%', S2+' 65%', C+' 100%')};")
 R(lt(".projectLab"), f"background: {grad(C+' 0%', '#e6e8d3 55%', S+' 100%')};")
-R(lt(".reuseMetro"), f"padding-top: 340px; padding-bottom: 340px; background: {ofade(S,'360px')}, {ofade(C,'360px',top=False)}, radial-gradient(ellipse at 20% 30%, #185442 0%, #0b3b2e 45%, #071f18 100%);")
+R(lt(".reuseMetro"), f"padding-top: 130px; padding-bottom: 120px; background: {ofade(S,'260px')}, {ofade(C,'260px',top=False)}, radial-gradient(ellipse at 20% 30%, #f3efdd 0%, #e6ead3 45%, #dde5cc 100%);")
 R(lt(".curriculum"), f"background: {grad(C+' 0%', '#e9e9d5 55%', S+' 100%')};")
 R(lt(".leoTrajectory"), f"background: {grad(S+' 0%', S2+' 50%', S+' 100%')};")
 R(lt(".leoMethod"), f"background: {grad(S+' 0%', C+' 100%')};")
@@ -72,12 +71,12 @@ css = """
    floresta, mais fundo e levemente aceso; no claro, creme e sálvia. */
 """ + "\n".join(rules) + """
 @media (max-width: 720px) {
-  .lightOn .leomadePage .reuseMetro { padding-top: 240px; padding-bottom: 240px; }
+  .lightOn .leomadePage .reuseMetro { padding-top: 70px; padding-bottom: 70px; }
 }
 /* Com movimento reduzido o trajeto perde a altura extra: as faixas de degradê voltam a ser proporcionais. */
 @media (prefers-reduced-motion: reduce) {
   html:not(.lightOn) .leomadePage .leoProcessJourney { background: linear-gradient(#0b3b2e, #030d09 30%, #030d09 70%, #08251c); }
-  .lightOn .leomadePage .leoProcessJourney { background: linear-gradient(#dfe6cf, #486b52 30%, #486b52 72%, #eee8d5); }
+  .lightOn .leomadePage .leoProcessJourney { background: linear-gradient(#dfe6cf, #d3dfc2 40%, #eee8d5); }
 }
 /* ===== fim do mapa de tons ===== */
 """
