@@ -188,11 +188,10 @@ body { font-family: var(--font-body); }
 }
 @media (prefers-reduced-motion: reduce) { .caseMark, .caseIssue, .caseRows li { transition: none; animation: none; } }
 
-/* Caso real nas duas luzes: sem bloco duro. No claro, o papel nasce e volta para o verde-claro das seções vizinhas;
-   no escuro, a seção acompanha a floresta do estúdio e o cartão fica um tom mais fundo. */
+/* Caso real nas duas luzes: o papel continua sendo a seção clara, mas entra e sai em degradê, sem bloco duro.
+   No escuro a distância de cor é grande, então a seção ganha mais respiro em cima e embaixo para o degradê caber
+   antes do conteúdo. As paradas intermediárias seguem uma curva suave, para o meio do caminho não ficar barrento. */
 .lightOn .leomadePage .caseReal { background: linear-gradient(#dfe6cf 0, var(--papel) 220px, var(--papel) calc(100% - 220px), #dfe6cf 100%); }
-html:not(.lightOn) .leomadePage .caseReal { background: linear-gradient(#0b3b2e 0, #08251c 45%, #08251c 60%, #0b3b2e 100%); color: var(--creme); }
-html:not(.lightOn) .leomadePage .caseBeats li { border-top-color: rgba(238, 232, 213, .14); }
-html:not(.lightOn) .leomadePage .caseBeats p { color: rgba(238, 232, 213, .78); }
-html:not(.lightOn) .leomadePage .caseDemo { background: var(--noite); border: 1px solid rgba(238, 232, 213, .12); box-shadow: 0 24px 60px rgba(0, 0, 0, .28); }
-html:not(.lightOn) .leomadePage .caseNote { border-top-color: rgba(238, 232, 213, .14); color: rgba(238, 232, 213, .6); }
+html:not(.lightOn) .leomadePage .caseReal { --fade: clamp(170px, 22vw, 300px); padding-top: var(--fade); padding-bottom: var(--fade);
+  background: linear-gradient(#0b3b2e 0, #12432f calc(var(--fade) * .14), #2f5e4c calc(var(--fade) * .32), #7d9a86 calc(var(--fade) * .55), #cfd6c3 calc(var(--fade) * .76), var(--papel) calc(var(--fade) * .9),
+    var(--papel) calc(100% - var(--fade) * .9), #cfd6c3 calc(100% - var(--fade) * .76), #7d9a86 calc(100% - var(--fade) * .55), #2f5e4c calc(100% - var(--fade) * .32), #12432f calc(100% - var(--fade) * .14), #0b3b2e 100%); }
